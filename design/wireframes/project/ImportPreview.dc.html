@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cutoff import preview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>:root{--bg:#f6f6fb;--surface:#ffffff;--surface-2:#f0f0f8;--border:#e6e6f1;--border-strong:#d3d3e4;--fg:#14142b;--muted:#6a6a86;--subtle:#9a9ab3;--brand:#4f46e5;--brand-fg:#ffffff;--brand-soft:#eceafe;--accent:#f59e0b;--accent-soft:#fff4dc;--accent-fg:#9a5b00;--success:#12a56b;--success-soft:#dff6ec;--danger:#dc3c4a;--danger-soft:#fde7e9;--info:#0b86d6;--info-soft:#dff1fc;--ring:rgba(79,70,229,.35);--shadow-sm:0 1px 2px rgba(20,20,43,.05);--shadow-md:0 6px 20px -8px rgba(20,20,43,.18);--shadow-lg:0 24px 48px -20px rgba(20,20,43,.28);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}
+body{background:var(--bg)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--fg)}a:hover{color:var(--muted)}
+.card{border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:12px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:var(--brand-fg);box-sizing:border-box;white-space:nowrap}
+.btn:hover{color:var(--brand-fg);background:var(--brand)}
+.btn.o{background:var(--surface);color:var(--fg);border-color:var(--border)}
+.btn.o:hover{background:var(--surface-2);color:var(--fg)}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.btn[disabled]{background:var(--border);border-color:var(--border);color:var(--muted);cursor:not-allowed}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid var(--border);color:var(--fg);background:var(--surface);white-space:nowrap}
+.ok{background:var(--success-soft);color:var(--success);border-color:var(--success-soft)}
+.wa{background:var(--accent-soft);color:var(--accent-fg);border-color:var(--accent-soft)}
+.er{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-soft)}
+.sub{font-size:13px;color:var(--muted)}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:var(--surface-2);border-radius:14px;flex-wrap:wrap}
+.tab{height:32px;padding:0 12px;border-radius:12px;border:0;background:transparent;font:500 13px 'Geist',sans-serif;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tab.on{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(20,20,43,.1)}
+table.t{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
+table.t th{text-align:left;font-weight:500;color:var(--muted);height:38px;padding:0 10px;border-bottom:1px solid var(--border);background:var(--bg);white-space:nowrap}
+table.t td{padding:9px 10px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+td.bad{background:var(--danger-soft);color:var(--danger);font-weight:600}
+.stp{display:flex;align-items:center;gap:8px;font-size:13px}
+.dot{width:22px;height:22px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bg); color: var(--fg); font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; min-height: 1250px;">
+  <div style="flex: 1 1 240px; background: var(--bg); border-right: 1px solid var(--border);">
+    <dc-import name="AdminSidebar" active="cutoffs" hint-size="100%,980px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <header style="min-height: 56px; padding: 10px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); background: var(--surface);">
+      <span class="sub">Admin</span><span class="sub">/</span><a href="#" class="sub">Cutoffs</a><span class="sub">/</span><span style="font-size: 14px; font-weight: 600; flex-grow: 1;">Import preview</span>
+    </header>
+    <main style="box-sizing: border-box; width: 100%; max-width: 1120px; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+      <section style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+        <span class="stp"><span class="dot" style="background: var(--brand); color: var(--brand-fg);">✓</span>Download template</span>
+        <span style="width: 32px; height: 1px; background: var(--border-strong);"></span>
+        <span class="stp"><span class="dot" style="background: var(--brand); color: var(--brand-fg);">✓</span>Choose scope &amp; upload</span>
+        <span style="width: 32px; height: 1px; background: var(--border-strong);"></span>
+        <span class="stp" style="font-weight: 600;"><span class="dot" style="border: 2px solid var(--brand);">3</span>Review &amp; publish</span>
+      </section>
+
+      <section class="card" style="padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+        <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 17px; font-weight: 600;">mcc_2026_r2_mbbs.xlsx</span>
+          <span style="display: flex; flex-wrap: wrap; gap: 6px;"><span class="badge">MCC AIQ</span><span class="badge">2026</span><span class="badge">Round 2</span><span class="badge">MBBS</span></span>
+          <span class="sub">Source note: “MCC R2 2026 result PDF” · Uploaded by Riya K. · 4 min ago</span>
+        </div>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+          <div style="display: flex; flex-direction: column;"><span style="font-size: 24px; font-weight: 700;">1,204</span><span class="sub">rows</span></div>
+          <div style="display: flex; flex-direction: column;"><span style="font-size: 24px; font-weight: 700; color: var(--success);">1,180</span><span class="sub">valid</span></div>
+          <div style="display: flex; flex-direction: column;"><span style="font-size: 24px; font-weight: 700; color: var(--accent-fg);">18</span><span class="sub">warnings</span></div>
+          <div style="display: flex; flex-direction: column;"><span style="font-size: 24px; font-weight: 700; color: var(--danger);">6</span><span class="sub">errors</span></div>
+        </div>
+      </section>
+
+      <section style="padding: 12px 16px; border-radius: 14px; border: 1px solid var(--accent-soft); background: var(--accent-soft); font-size: 14px; color: var(--accent-fg);">
+        Publishing will <strong>replace</strong> the existing data for MCC AIQ · 2026 · Round 2 · MBBS (1,150 rows). You can roll back from Import history.
+      </section>
+
+      <section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+        <div class="tabs" role="tablist" aria-label="Rows">
+          <button class="tab on" type="button" role="tab" aria-selected="true">Errors <span class="badge er">6</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false">Warnings <span class="badge wa">18</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false">Unmatched colleges <span class="badge">3</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false">Valid <span class="badge ok">1,180</span></button>
+        </div>
+        <button class="btn o sm" type="button">Download error report</button>
+      </section>
+
+      <section class="card" style="overflow: hidden;">
+        <div style="overflow-x: auto;">
+        <table class="t">
+          <thead><tr><th>Row</th><th>College code</th><th>College</th><th>Seat type</th><th>Category</th><th>PwD</th><th>Opening</th><th>Closing</th><th>Problem</th></tr></thead>
+          <tbody>
+            <tr><td>14</td><td>[code]</td><td>[College]</td><td>AIQ</td><td class="bad">OBC</td><td>N</td><td>[rank]</td><td>[rank]</td><td><span class="badge er">Unknown category: use OBC-NCL</span></td></tr>
+            <tr><td>87</td><td>[code]</td><td>[College]</td><td>Deemed</td><td>GN</td><td>N</td><td>[rank]</td><td class="bad">12,4OO</td><td><span class="badge er">Closing rank is not a number</span></td></tr>
+            <tr><td>311</td><td class="bad">—</td><td>[College]</td><td>AIQ</td><td>SC</td><td>N</td><td>[rank]</td><td>[rank]</td><td><span class="badge er">Missing college code</span></td></tr>
+            <tr><td>502</td><td>[code]</td><td>[College]</td><td class="bad">IPQ</td><td>GN</td><td>N</td><td>[rank]</td><td>[rank]</td><td><span class="badge er">Seat type not set up for MCC AIQ</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div style="padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); background: var(--bg);">
+          <span class="sub">Warnings tab example: “Closing rank changed by more than 50% from 2025”. These can still be published.</span>
+          <span class="sub">Unmatched tab: each row has <strong style="color: var(--fg);">Match to existing</strong> or <strong style="color: var(--fg);">Create college</strong>.</span>
+        </div>
+      </section>
+
+      <section class="card" style="position: sticky; bottom: 16px; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(20,20,43,.08);">
+        <span style="font-size: 14px; flex-grow: 1;">Fix the <strong>6 errors</strong> and re-upload to publish.</span>
+        <button class="btn o sm" type="button">Discard import</button>
+        <button class="btn o sm" type="button">Re-upload file</button>
+        <button class="btn sm" type="button" disabled>Publish 1,198 rows</button>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1250}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

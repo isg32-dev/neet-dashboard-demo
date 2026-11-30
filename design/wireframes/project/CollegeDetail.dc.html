@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>College detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>:root{--bg:#f6f6fb;--surface:#ffffff;--surface-2:#f0f0f8;--border:#e6e6f1;--border-strong:#d3d3e4;--fg:#14142b;--muted:#6a6a86;--subtle:#9a9ab3;--brand:#4f46e5;--brand-fg:#ffffff;--brand-soft:#eceafe;--accent:#f59e0b;--accent-soft:#fff4dc;--accent-fg:#9a5b00;--success:#12a56b;--success-soft:#dff6ec;--danger:#dc3c4a;--danger-soft:#fde7e9;--info:#0b86d6;--info-soft:#dff1fc;--ring:rgba(79,70,229,.35);--shadow-sm:0 1px 2px rgba(20,20,43,.05);--shadow-md:0 6px 20px -8px rgba(20,20,43,.18);--shadow-lg:0 24px 48px -20px rgba(20,20,43,.28);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}
+body{background:var(--bg)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--fg)}a:hover{color:var(--muted)}
+.card{border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:12px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:var(--brand-fg);box-sizing:border-box;white-space:nowrap}
+.btn:hover{color:var(--brand-fg);background:var(--brand)}
+.btn.o{background:var(--surface);color:var(--fg);border-color:var(--border)}
+.btn.sm{height:32px;padding:0 10px;font-size:13px}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid var(--border);color:var(--fg);background:var(--surface);white-space:nowrap}
+.may{background:var(--accent-soft);color:var(--accent-fg);border-color:var(--accent-soft)}
+.sub{font-size:13px;color:var(--muted)}
+.input{height:32px;border:1px solid var(--border);border-radius:12px;padding:0 8px;font:13px 'Geist',sans-serif;color:var(--fg);background:var(--surface)}
+.utabs{display:flex;gap:20px;border-bottom:1px solid var(--border);overflow-x:auto}
+.utab{padding:10px 0;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.utab.on{color:var(--fg);border-bottom-color:var(--brand)}
+table.t{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+table.t th{text-align:left;font-weight:500;color:var(--muted);height:40px;padding:0 12px;border-bottom:1px solid var(--border);background:var(--bg)}
+table.t td{padding:11px 12px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+.fact{display:flex;flex-direction:column;gap:2px;padding:12px;border:1px solid var(--border);border-radius:14px}
+.fact b{font-size:15px;font-weight:600}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bg); color: var(--fg); font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; min-height: 1350px;">
+  <div style="flex: 1 1 240px; background: var(--bg); border-right: 1px solid var(--border);">
+    <dc-import name="StudentSidebar" active="colleges" plan="companion" hint-size="100%,980px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <dc-import name="StudentTopbar" title="LLRM Medical College, Meerut" crumb="Colleges" plan-chip="Companion · till 31 Dec" hint-size="100%,64px"></dc-import>
+    <main style="box-sizing: border-box; width: 100%; max-width: 1120px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+
+      <section class="card" style="padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+        <div style="width: 72px; height: 72px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--muted);">Logo</div>
+        <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px;">
+          <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em;">Lala Lajpat Rai Memorial Medical College</h2>
+          <span class="sub">Meerut, Uttar Pradesh · Est. [YEAR] · Affiliated to [UNIVERSITY]</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;"><span class="badge">Govt</span><span class="badge">MBBS</span><span class="badge">BDS</span><a class="badge" href="#" style="text-decoration: none;">Official website ↗</a></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end;">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 13px;">Your chance (MCC AIQ) <span class="badge may">May get</span></span>
+          <div style="display: flex; gap: 8px;"><button class="btn o sm" type="button">+ Compare</button><button class="btn sm" type="button">★ Shortlisted</button></div>
+        </div>
+      </section>
+
+      <nav class="utabs" aria-label="College sections">
+        <a class="utab" href="#">Overview</a>
+        <a class="utab" href="#">Seats</a>
+        <a class="utab on" href="#" aria-current="page">Cutoffs</a>
+        <a class="utab" href="#">Fees</a>
+        <a class="utab" href="#">Resources</a>
+      </nav>
+
+      <section style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <label class="sub" style="display: flex; align-items: center; gap: 6px;">Counselling <select class="input"><option>MCC AIQ</option><option>Uttar Pradesh</option></select></label>
+        <label class="sub" style="display: flex; align-items: center; gap: 6px;">Seat type <select class="input"><option>All India Quota</option></select></label>
+        <label class="sub" style="display: flex; align-items: center; gap: 6px;">Category <select class="input"><option>OBC-NCL</option></select></label>
+        <label class="sub" style="display: flex; align-items: center; gap: 6px;">PwD <select class="input"><option>No</option></select></label>
+        <span class="sub">Defaults to your profile</span>
+      </section>
+
+      <section style="display: flex; flex-wrap: wrap; gap: 16px;">
+        <article class="card" style="flex: 1 1 320px; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+          <h3 style="margin: 0; font-size: 15px; font-weight: 600;">Round 1 closing rank trend</h3>
+          <span class="sub">Lower bar = more competitive. Your rank: 9,800</span>
+          <div style="display: flex; align-items: flex-end; gap: 24px; height: 160px; padding: 0 8px; border-bottom: 1px solid var(--border); position: relative;">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1;"><span style="font-size: 12px; font-weight: 600;">13,770</span><div style="width: 100%; max-width: 56px; height: 118px; background: var(--subtle); border-radius: 4px 4px 0 0;"></div></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1;"><span style="font-size: 12px; font-weight: 600;">12,410</span><div style="width: 100%; max-width: 56px; height: 106px; background: var(--muted); border-radius: 4px 4px 0 0;"></div></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1;"><span style="font-size: 12px; font-weight: 600;">12,940</span><div style="width: 100%; max-width: 56px; height: 111px; background: var(--brand); border-radius: 4px 4px 0 0;"></div></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 84px; border-top: 2px dashed var(--accent);" aria-hidden="true"></div>
+          </div>
+          <div style="display: flex; gap: 24px; padding: 0 8px;"><span class="sub" style="flex: 1; text-align: center;">2024</span><span class="sub" style="flex: 1; text-align: center;">2025</span><span class="sub" style="flex: 1; text-align: center;">2026</span></div>
+          <span style="font-size: 12px; color: var(--accent-fg);">– – Your rank line</span>
+        </article>
+        <article class="card" style="flex: 1 1 280px; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+          <h3 style="margin: 0; font-size: 15px; font-weight: 600;">Key facts</h3>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+            <div class="fact"><span class="sub">MBBS seats</span><b>[n]</b></div>
+            <div class="fact"><span class="sub">AIQ seats</span><b>[n]</b></div>
+            <div class="fact"><span class="sub">Tuition / year</span><b>[₹ fee]</b></div>
+            <div class="fact"><span class="sub">Bond</span><b>[terms]</b></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="card" style="overflow: hidden;">
+        <div style="padding: 16px 16px 8px;"><h3 style="margin: 0; font-size: 15px; font-weight: 600;">Closing ranks by round · MCC AIQ · OBC-NCL</h3></div>
+        <div style="overflow-x: auto;">
+        <table class="t">
+          <thead><tr><th>Year</th><th>Round 1</th><th>Round 2</th><th>Round 3</th><th>Special stray</th><th>Stray</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight: 600;">2026</td><td>12,940</td><td>16,120</td><td>17,005</td><td>—</td><td>19,330</td></tr>
+            <tr><td style="font-weight: 600;">2025</td><td>12,410</td><td>15,700</td><td>16,600</td><td>18,020</td><td>18,900</td></tr>
+            <tr><td style="font-weight: 600;">2024</td><td>13,770</td><td>17,480</td><td>—</td><td>—</td><td>20,115</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="sub" style="margin: 0; padding: 12px 16px;">Source: MCC result PDFs, entered by our team. “—” means no seat was allotted in that round.</p>
+      </section>
+
+      <section style="border: 1px dashed var(--border-strong); border-radius: 16px; padding: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 14px; font-weight: 600;">Other tabs</span>
+        <span class="sub">Overview: about, facts, map, contact · Seats: course × quota × category matrix · Fees: per quota (Govt / Management / NRI) · Resources: ebooks and videos tagged with this college or state · Reviews: v2.</span>
+        <span class="sub">Free plan: the Cutoffs tab shows last year's AIQ R1 (General) only, and Seats shows totals only.</span>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

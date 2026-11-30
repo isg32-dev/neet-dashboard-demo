@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEET Companion landing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>:root{--bg:#f6f6fb;--surface:#ffffff;--surface-2:#f0f0f8;--border:#e6e6f1;--border-strong:#d3d3e4;--fg:#14142b;--muted:#6a6a86;--subtle:#9a9ab3;--brand:#4f46e5;--brand-fg:#ffffff;--brand-soft:#eceafe;--accent:#f59e0b;--accent-soft:#fff4dc;--accent-fg:#9a5b00;--success:#12a56b;--success-soft:#dff6ec;--danger:#dc3c4a;--danger-soft:#fde7e9;--info:#0b86d6;--info-soft:#dff1fc;--ring:rgba(79,70,229,.35);--shadow-sm:0 1px 2px rgba(20,20,43,.05);--shadow-md:0 6px 20px -8px rgba(20,20,43,.18);--shadow-lg:0 24px 48px -20px rgba(20,20,43,.28);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}
+body{background:var(--bg)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--fg)}a:hover{color:var(--muted)}
+.card{border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 18px;border-radius:12px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:var(--brand-fg);box-sizing:border-box;white-space:nowrap}
+.btn:hover{color:var(--brand-fg);background:var(--brand)}
+.btn.o{background:var(--surface);color:var(--fg);border-color:var(--border)}
+.btn.o:hover{background:var(--surface-2);color:var(--fg)}
+.btn.sm{height:40px;padding:0 16px}
+.badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid var(--border);color:var(--fg);background:var(--surface);white-space:nowrap}
+.sub{font-size:14px;color:var(--muted);line-height:1.5}
+.wrap{box-sizing:border-box;width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+h2.sec{margin:0;font-size:32px;font-weight:700;letter-spacing:-.025em}
+.nav a{font-size:14px;text-decoration:none;color:var(--fg)}
+details{border-bottom:1px solid var(--border);padding:14px 0}
+summary{cursor:pointer;font-size:15px;font-weight:500}
+</style>
+</helmet>
+<div style="background: var(--surface); color: var(--fg); font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; display: flex; flex-direction: column;">
+  <header style="border-bottom: 1px solid var(--border);">
+    <div class="wrap nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; min-height: 64px; padding-top: 10px; padding-bottom: 10px;">
+      <a href="Landing.dc.html" style="display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--fg);"><span style="width: 28px; height: 28px; border-radius: 12px; background: var(--brand); color: var(--brand-fg); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">NC</span>NEET Companion</a>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 20px; flex: 1 1 300px;">
+        <a href="RankPredictor.dc.html">Rank predictor</a><a href="CollegeWall.dc.html">College predictor</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      </nav>
+      <div style="display: flex; gap: 8px;"><a class="btn o sm" href="Signup.dc.html">Log in</a><a class="btn sm" href="Signup.dc.html">Get started</a></div>
+    </div>
+  </header>
+
+  <section class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 72px;">
+    <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px;">
+      <span class="badge" style="align-self: flex-start;">NEET UG 2027 counselling</span>
+      <h1 style="margin: 0; font-size: 52px; line-height: 1.05; font-weight: 700; letter-spacing: -0.035em;">Know your rank. Know your colleges. Never miss a deadline.</h1>
+      <p class="sub" style="margin: 0; font-size: 17px;">One dashboard for MCC All India Quota and state counselling: predictions from official past cutoffs, every registration date, and guides for each state.</p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;"><a class="btn" href="RankPredictor.dc.html">Predict my rank (free)</a><a class="btn o" href="Signup.dc.html">Get started</a></div>
+      <form class="card" style="padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 460px;" action="#">
+        <label style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 200px; font-size: 13px; font-weight: 500;">Your NEET score
+          <input inputmode="numeric" placeholder="e.g. 612 (out of 720)" style="height: 40px; border: 1px solid var(--border); border-radius: 12px; padding: 0 12px; font: 15px 'Geist', sans-serif;">
+        </label>
+        <a class="btn" href="RankPredictor.dc.html" style="align-self: flex-end;">Predict</a>
+      </form>
+    </div>
+    <div style="flex: 1 1 440px; aspect-ratio: 4 / 3; border-radius: 16px; border: 1px solid var(--border); background: var(--bg); padding: 16px; box-sizing: border-box; display: flex; gap: 12px;" aria-label="Dashboard preview">
+      <div style="width: 22%; border-radius: 14px; background: var(--surface-2);"></div>
+      <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 10px;">
+        <div style="height: 14%; border-radius: 14px; background: var(--surface); border: 1px solid var(--border);"></div>
+        <div style="display: flex; gap: 10px; height: 36%;"><div style="flex: 1; border-radius: 14px; background: var(--surface); border: 1px solid var(--border);"></div><div style="flex: 1; border-radius: 14px; background: var(--surface); border: 1px solid var(--border);"></div><div style="flex: 1; border-radius: 14px; background: var(--surface); border: 1px solid var(--border);"></div></div>
+        <div style="flex-grow: 1; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px;">Screenshot of the Home dashboard</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--bg);">
+    <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; padding-top: 28px; padding-bottom: 28px;">
+      <div><div style="font-size: 28px; font-weight: 700;">[N]+</div><div class="sub">Colleges covered</div></div>
+      <div><div style="font-size: 28px; font-weight: 700;">3 years</div><div class="sub">Of official cutoffs</div></div>
+      <div><div style="font-size: 28px; font-weight: 700;">6</div><div class="sub">Counsellings: AIQ + 5 states</div></div>
+      <div><div style="font-size: 28px; font-weight: 700;">MBBS + BDS</div><div class="sub">Both courses</div></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top: 80px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 28px;">
+    <div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px;"><h2 class="sec">Everything for counselling season</h2><p class="sub" style="margin: 0;">Stop checking six official websites every day.</p></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+      <sc-for list="{{features}}" as="f" hint-placeholder-count="6">
+        <article class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px;">
+          <span style="width: 36px; height: 36px; border-radius: 14px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--fg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.d}}"></path></svg></span>
+          <h3 style="margin: 0; font-size: 16px; font-weight: 600;">{{f.title}}</h3>
+          <p class="sub" style="margin: 0;">{{f.text}}</p>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top: 40px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 24px;">
+    <h2 class="sec">How it works</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+      <div style="display: flex; gap: 14px;"><span style="width: 32px; height: 32px; border-radius: 99px; background: var(--brand); color: var(--brand-fg); display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">1</span><div><div style="font-weight: 600;">Enter your score</div><div class="sub">Get your expected rank range in seconds.</div></div></div>
+      <div style="display: flex; gap: 14px;"><span style="width: 32px; height: 32px; border-radius: 99px; background: var(--brand); color: var(--brand-fg); display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">2</span><div><div style="font-weight: 600;">See your colleges</div><div class="sub">Grouped into Good, May get and Tough.</div></div></div>
+      <div style="display: flex; gap: 14px;"><span style="width: 32px; height: 32px; border-radius: 99px; background: var(--brand); color: var(--brand-fg); display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">3</span><div><div style="font-weight: 600;">Track every counselling</div><div class="sub">Deadlines and updates for your states.</div></div></div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;"><span class="sub">Counsellings covered:</span><span class="badge">MCC AIQ</span><span class="badge">Uttar Pradesh</span><span class="badge">Maharashtra</span><span class="badge">Karnataka</span><span class="badge">Rajasthan</span><span class="badge">Tamil Nadu</span><span class="sub">More states coming</span></div>
+  </section>
+
+  <section id="pricing" class="wrap" style="padding-top: 60px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 8px;"><h2 class="sec">Plans</h2><p class="sub" style="margin: 0;">Click Request and our team will contact you to complete payment.</p></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+      <sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
+        <article class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px; border-color: {{p.border}}; border-width: {{p.bw}};">
+          <div style="display: flex; justify-content: space-between; align-items: center;"><h3 style="margin: 0; font-size: 18px; font-weight: 600;">{{p.name}}</h3><sc-if value="{{p.popular}}" hint-placeholder-val="{{false}}"><span class="badge" style="background: var(--brand); color: var(--brand-fg); border-color: var(--brand);">Most complete</span></sc-if></div>
+          <div><span style="font-size: 32px; font-weight: 700;">{{p.price}}</span> <span class="sub">{{p.validity}}</span></div>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px;">
+            <sc-for list="{{p.bullets}}" as="b" hint-placeholder-count="4"><li style="display: flex; gap: 8px;"><span aria-hidden="true">✓</span><span>{{b}}</span></li></sc-for>
+          </ul>
+          <a class="btn" href="Signup.dc.html" style="margin-top: auto;">{{p.cta}}</a>
+        </article>
+      </sc-for>
+    </div>
+    <a href="#" style="font-size: 14px;">Compare all features</a>
+  </section>
+
+  <section id="faq" class="wrap" style="padding-top: 60px; padding-bottom: 60px; display: flex; flex-wrap: wrap; gap: 32px;">
+    <h2 class="sec" style="flex: 1 1 280px;">Questions</h2>
+    <div style="flex: 2 1 480px;">
+      <details open><summary>How accurate are the predictions?</summary><p class="sub" style="margin: 8px 0 0;">They're based on the last 3 years of official closing ranks. Every result shows the cutoff it's based on.</p></details>
+      <details><summary>Which counsellings do you cover?</summary></details>
+      <details><summary>Is the rank predictor free?</summary></details>
+      <details><summary>How do I pay for a plan?</summary></details>
+      <details><summary>Are you linked to NTA or MCC?</summary></details>
+    </div>
+  </section>
+
+  <section style="background: var(--brand); color: var(--brand-fg);">
+    <div class="wrap" style="padding-top: 56px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;">
+      <h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em;">Counselling starts soon. Be ready.</h2>
+      <a class="btn" href="Signup.dc.html" style="background: var(--brand-fg); color: var(--brand); border-color: var(--brand-fg);">Get started free</a>
+    </div>
+  </section>
+
+  <footer class="wrap" style="padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 13px; color: var(--muted);">
+    <span>NEET Companion. Not affiliated with NTA, MCC or any state authority.</span>
+    <span style="display: flex; gap: 16px; flex-wrap: wrap;"><a href="#">About</a><a href="#">Contact</a><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refund policy</a><a href="#">Disclaimer</a></span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const features = [
+      { title: 'Rank & college predictors', text: 'Score to rank, then rank to colleges, for AIQ and 5 states.', d: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20ZM12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z' },
+      { title: 'Seat status & cutoffs', text: 'Seats per state and closing ranks by round, quota and category.', d: 'M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M3 11h18v5H3zM5 16v4M19 16v4' },
+      { title: 'Deadlines in one place', text: 'Every registration and choice-filling window, with reminders.', d: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4' },
+      { title: 'Announcements', text: 'Official updates for your states, linked to the source.', d: 'M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1zM16 8a5 5 0 0 1 0 8' },
+      { title: 'State-wise ebooks', text: 'Eligibility, quotas, fees and process for every state.', d: 'M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z' },
+      { title: 'Videos & webinars', text: 'Playlists that walk through each step, plus live expert Q&A.', d: 'M3 5h18v14H3zM10 9l5 3-5 3z' }
+    ];
+    const plans = [
+      { name: 'Free', price: '₹0', validity: '', bullets: ['Rank predictor', 'Top 5 colleges per group (AIQ)', 'Announcements & deadlines', 'Free videos'], cta: 'Get started', popular: false, border: 'var(--border)', bw: '1px' },
+      { name: 'Predictor', price: '[PRICE]', validity: 'per season', bullets: ['Everything in Free', 'Full college predictor, AIQ + 5 states', 'Seat status & cutoff explorer', 'Shortlist & compare'], cta: 'Request', popular: false, border: 'var(--border)', bw: '1px' },
+      { name: 'Companion', price: '[PRICE]', validity: 'per season', bullets: ['Everything in Predictor', 'All ebooks incl. Almanac', 'All videos & webinars', 'Email alerts & reminders'], cta: 'Request', popular: true, border: 'var(--brand)', bw: '2px' }
+    ];
+    return { features, plans };
+  }
+}
+</script>
+</body>
+</html>

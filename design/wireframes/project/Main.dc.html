@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>:root{--bg:#f6f6fb;--surface:#ffffff;--surface-2:#f0f0f8;--border:#e6e6f1;--border-strong:#d3d3e4;--fg:#14142b;--muted:#6a6a86;--subtle:#9a9ab3;--brand:#4f46e5;--brand-fg:#ffffff;--brand-soft:#eceafe;--accent:#f59e0b;--accent-soft:#fff4dc;--accent-fg:#9a5b00;--success:#12a56b;--success-soft:#dff6ec;--danger:#dc3c4a;--danger-soft:#fde7e9;--info:#0b86d6;--info-soft:#dff1fc;--ring:rgba(79,70,229,.35);--shadow-sm:0 1px 2px rgba(20,20,43,.05);--shadow-md:0 6px 20px -8px rgba(20,20,43,.18);--shadow-lg:0 24px 48px -20px rgba(20,20,43,.28);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}
+body{background:var(--bg)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--fg)}a:hover{color:var(--muted)}
+.card{border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:12px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:var(--brand-fg);box-sizing:border-box;white-space:nowrap}
+.btn:hover{color:var(--brand-fg);background:var(--brand)}
+.btn.o{background:var(--surface);color:var(--fg);border-color:var(--border)}
+.btn.o:hover{background:var(--surface-2);color:var(--fg)}
+.btn.sm{height:32px;padding:0 10px;font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid var(--border);color:var(--fg);background:var(--surface);white-space:nowrap}
+.good{background:var(--success-soft);color:var(--success);border-color:var(--success-soft)}
+.may{background:var(--accent-soft);color:var(--accent-fg);border-color:var(--accent-soft)}
+.tough{background:var(--surface-2);color:var(--fg);border-color:var(--border)}
+.warn{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-soft)}
+.sub{font-size:13px;color:var(--muted)}
+h2.ct{margin:0;font-size:16px;font-weight:600}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: var(--surface); color: var(--fg); font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; min-height: 1250px;">
+  <div style="flex: 1 1 240px; background: var(--bg); border-right: 1px solid var(--border);">
+    <dc-import name="StudentSidebar" active="home" plan="companion" hint-size="100%,980px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; background: var(--bg);">
+    <dc-import name="StudentTopbar" title="Home" crumb="Dashboard" plan-chip="Companion · till 31 Dec" hint-size="100%,64px"></dc-import>
+    <main style="box-sizing: border-box; width: 100%; max-width: 1120px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+
+      <section class="card" style="padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+        <div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 320px;">
+          <span style="font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">Hi Aarav, here's where you stand</span>
+          <span style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <span class="badge">Score 612</span>
+            <span class="badge">Rank ~9,800 · estimated</span>
+            <span class="badge">OBC-NCL</span>
+            <span class="badge">Domicile: Uttar Pradesh</span>
+            <span class="badge">MBBS + BDS</span>
+          </span>
+        </div>
+        <a class="btn o sm" href="#">Edit profile</a>
+      </section>
+
+      <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+        <article class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;"><h2 class="ct">My rank</h2><span class="sub">Predicted 14 Jun</span></div>
+          <span style="font-size: 30px; font-weight: 700; letter-spacing: -0.02em;">8,900 – 10,700</span>
+          <span class="sub">Expected All India Rank · ~99.6 percentile</span>
+          <span class="sub">Category rank (OBC-NCL): 3,100 – 3,800</span>
+          <div style="display: flex; gap: 8px; margin-top: auto;">
+            <a class="btn o sm" href="#">Re-predict</a>
+            <a class="btn sm" href="#">Enter actual rank</a>
+          </div>
+        </article>
+
+        <article class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+            <h2 class="ct">My college chances</h2>
+            <label style="font-size: 13px; display: flex; align-items: center; gap: 6px;"><span class="sub">Counselling</span>
+              <select aria-label="Counselling" style="height: 30px; border: 1px solid var(--border); border-radius: 12px; font: 13px 'Geist', sans-serif; padding: 0 6px; background: var(--surface);"><option>MCC AIQ</option><option>Uttar Pradesh</option></select>
+            </label>
+          </div>
+          <a href="CollegePredictor.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg);">
+            <span class="badge good" style="width: 72px; justify-content: center;">Good</span>
+            <span style="flex-grow: 1; height: 8px; background: var(--surface-2); border-radius: 99px;"><span style="display: block; width: 21%; height: 8px; background: var(--success); border-radius: 99px;"></span></span>
+            <span style="font-weight: 600; width: 32px; text-align: right;">24</span>
+          </a>
+          <a href="CollegePredictor.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg);">
+            <span class="badge may" style="width: 72px; justify-content: center;">May get</span>
+            <span style="flex-grow: 1; height: 8px; background: var(--surface-2); border-radius: 99px;"><span style="display: block; width: 27%; height: 8px; background: var(--accent); border-radius: 99px;"></span></span>
+            <span style="font-weight: 600; width: 32px; text-align: right;">31</span>
+          </a>
+          <a href="CollegePredictor.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg);">
+            <span class="badge tough" style="width: 72px; justify-content: center;">Tough</span>
+            <span style="flex-grow: 1; height: 8px; background: var(--surface-2); border-radius: 99px;"><span style="display: block; width: 52%; height: 8px; background: var(--muted); border-radius: 99px;"></span></span>
+            <span style="font-weight: 600; width: 32px; text-align: right;">58</span>
+          </a>
+          <a class="btn o sm" href="CollegePredictor.dc.html" style="align-self: flex-start;">See all 113 colleges</a>
+        </article>
+
+        <article class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;"><h2 class="ct">Deadlines</h2><a href="Applications.dc.html" style="font-size: 13px;">View all</a></div>
+          <a href="Applications.dc.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--fg);">
+            <span style="display: flex; justify-content: space-between; gap: 8px;"><span style="font-size: 14px; font-weight: 500;">UP NEET UG R1 registration</span><span class="badge warn">2 days</span></span>
+            <span class="sub">Closes 18 Jul, 11:59 PM · Uttar Pradesh</span>
+          </a>
+          <a href="Applications.dc.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--fg);">
+            <span style="display: flex; justify-content: space-between; gap: 8px;"><span style="font-size: 14px; font-weight: 500;">MCC R1 choice filling</span><span class="badge">5 days</span></span>
+            <span class="sub">Closes 21 Jul, 5:00 PM · MCC AIQ</span>
+          </a>
+          <a href="Applications.dc.html" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; text-decoration: none; color: var(--fg);">
+            <span style="display: flex; justify-content: space-between; gap: 8px;"><span style="font-size: 14px; font-weight: 500;">Karnataka KEA document verification</span><span class="badge">Opens 24 Jul</span></span>
+            <span class="sub">Karnataka</span>
+          </a>
+        </article>
+      </section>
+
+      <section style="display: flex; flex-wrap: wrap; gap: 16px;">
+        <article class="card" style="flex: 2 1 480px; padding: 20px; display: flex; flex-direction: column; gap: 4px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px;"><h2 class="ct">Latest announcements</h2><a href="Applications.dc.html" style="font-size: 13px;">View all</a></div>
+          <a href="#" style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--fg);">
+            <span style="width: 8px; height: 8px; border-radius: 99px; background: var(--brand); margin-top: 6px; flex-shrink: 0;" aria-label="Unread"></span>
+            <span style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1;">
+              <span style="font-size: 14px; font-weight: 600;">UP NEET UG counselling 2027: Round 1 registration opens</span>
+              <span class="sub">Register on the official DGME portal before 18 Jul. Fee ₹2,000 (UR/OBC).</span>
+              <span style="display: flex; gap: 6px;"><span class="badge">Uttar Pradesh</span><span class="badge">Notice</span><span class="sub">· 2 h ago</span></span>
+            </span>
+            <span class="sub" style="white-space: nowrap;">Official ↗</span>
+          </a>
+          <a href="#" style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--fg);">
+            <span style="width: 8px; height: 8px; border-radius: 99px; background: var(--brand); margin-top: 6px; flex-shrink: 0;" aria-label="Unread"></span>
+            <span style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1;">
+              <span style="font-size: 14px; font-weight: 600;">MCC publishes Round 1 seat matrix</span>
+              <span class="sub">Seat counts for AIQ, Deemed and Central universities are now in Seat status.</span>
+              <span style="display: flex; gap: 6px;"><span class="badge">MCC AIQ</span><span class="badge">Seat matrix</span><span class="sub">· Yesterday</span></span>
+            </span>
+            <span class="sub" style="white-space: nowrap;">Official ↗</span>
+          </a>
+          <a href="#" style="display: flex; gap: 12px; padding: 12px 0; text-decoration: none; color: var(--fg);">
+            <span style="width: 8px; height: 8px; border-radius: 99px; background: transparent; margin-top: 6px; flex-shrink: 0;"></span>
+            <span style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1;">
+              <span style="font-size: 14px; font-weight: 500;">Maharashtra CET Cell: provisional merit list date announced</span>
+              <span style="display: flex; gap: 6px;"><span class="badge">Maharashtra</span><span class="badge">Schedule change</span><span class="sub">· 3 days ago</span></span>
+            </span>
+            <span class="sub" style="white-space: nowrap;">Official ↗</span>
+          </a>
+        </article>
+
+        <article class="card" style="flex: 1 1 300px; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+          <h2 class="ct">Counselling schedule</h2>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--border); border-radius: 14px;">
+            <span style="display: flex; justify-content: space-between;"><span style="font-size: 14px; font-weight: 600;">MCC AIQ</span><span class="badge good">Open</span></span>
+            <span class="sub">Round 1 · Choice filling 16–21 Jul</span>
+            <span class="sub">Result: 24 Jul</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--border); border-radius: 14px;">
+            <span style="display: flex; justify-content: space-between;"><span style="font-size: 14px; font-weight: 600;">Uttar Pradesh</span><span class="badge good">Open</span></span>
+            <span class="sub">Round 1 · Registration 12–18 Jul</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px dashed var(--border-strong); border-radius: 14px;">
+            <span style="font-size: 14px; font-weight: 600;">Karnataka</span>
+            <span class="sub">Schedule not announced yet</span>
+          </div>
+        </article>
+      </section>
+
+      <section style="display: flex; flex-wrap: wrap; gap: 16px;">
+        <article class="card" style="flex: 2 1 480px; padding: 20px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;"><h2 class="ct">My shortlist</h2><a href="Shortlist.dc.html" style="font-size: 13px;">Open shortlist</a></div>
+          <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 480px;">
+            <thead><tr style="color: var(--muted); text-align: left;"><th style="font-weight: 500; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--border);">#</th><th style="font-weight: 500; padding: 8px; border-bottom: 1px solid var(--border);">College</th><th style="font-weight: 500; padding: 8px; border-bottom: 1px solid var(--border);">Chance</th><th style="font-weight: 500; padding: 8px; border-bottom: 1px solid var(--border);">Last closing (OBC)</th></tr></thead>
+            <tbody>
+              <tr><td style="padding: 10px 8px 10px 0; border-bottom: 1px solid var(--border);">1</td><td style="padding: 10px 8px; border-bottom: 1px solid var(--border);">KGMU Lucknow</td><td style="padding: 10px 8px; border-bottom: 1px solid var(--border);"><span class="badge may">May get</span></td><td style="padding: 10px 8px; border-bottom: 1px solid var(--border);">10,950 · R2</td></tr>
+              <tr><td style="padding: 10px 8px 10px 0; border-bottom: 1px solid var(--border);">2</td><td style="padding: 10px 8px; border-bottom: 1px solid var(--border);">GMC Kanpur (GSVM)</td><td style="padding: 10px 8px; border-bottom: 1px solid var(--border);"><span class="badge good">Good</span></td><td style="padding: 10px 8px; border-bottom: 1px solid var(--border);">14,300 · R1</td></tr>
+              <tr><td style="padding: 10px 8px 10px 0;">3</td><td style="padding: 10px 8px;">AIIMS Gorakhpur</td><td style="padding: 10px 8px;"><span class="badge tough">Tough</span></td><td style="padding: 10px 8px;">6,200 · R3</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </article>
+        <article class="card" style="flex: 1 1 300px; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+          <h2 class="ct">Continue learning</h2>
+          <a href="Ebooks.dc.html" style="display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--fg);">
+            <span style="width: 44px; height: 56px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); flex-shrink: 0;"></span>
+            <span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 14px; font-weight: 500;">UP counselling guide 2027</span><span class="sub">Ebook · page 14 of 62</span></span>
+          </a>
+          <a href="Videos.dc.html" style="display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--fg);">
+            <span style="width: 80px; height: 45px; border-radius: 12px; background: var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="var(--muted)" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span>
+            <span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 14px; font-weight: 500;">How MCC choice filling works</span><span class="sub">Video · 6 of 9 in playlist</span></span>
+          </a>
+          <div style="padding: 12px; border-radius: 14px; background: var(--surface-2); display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 13px; font-weight: 600;">Webinar · Sat 20 Jul, 6:00 PM</span>
+            <span class="sub">AIQ Round 1 choice filling: live Q&amp;A</span>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1250}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

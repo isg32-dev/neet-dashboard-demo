@@ -1,0 +1,716 @@
+// NEET Companion database (Neon Postgres).
+// Source of truth for the shape: NEET-Companion-Plan.md §6 and design/04-shared-components-and-rules.md §5–6.
+// Conventions: ids are cuid strings; times are timestamptz (UTC), shown in IST; money is whole rupees;
+// ranks are All-India / state merit ranks as integers. `course` null on content = applies to both.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─────────────────────────────── People & plans ───────────────────────────────
+
+enum Role {
+  student
+  admin
+  super_admin
+}
+
+enum Course {
+  MBBS
+  BDS
+}
+
+enum AlertMode {
+  instant
+  digest
+  off
+}
+
+/// Our own user row, keyed by email and created lazily from the Neon Auth session (lib/auth/user.ts).
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String?
+  image        String?
+  role         Role      @default(student)
+  blocked      Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  lastActiveAt DateTime?
+
+  profile          Profile?
+  subscriptions    Subscription[]        @relation("SubscriptionUser")
+  assignedSubs     Subscription[]        @relation("SubscriptionAssigner")
+  upgradeRequests  UpgradeRequest[]      @relation("UpgradeRequester")
+  handledRequests  UpgradeRequest[]      @relation("UpgradeHandler")
+  predictions      Prediction[]
+  shortlist        ShortlistItem[]
+  notifications    Notification[]
+  appReminders     ApplicationReminder[]
+  webinarReminders WebinarReminder[]
+  auditLogs        AuditLog[]
+  importBatches    ImportBatch[]
+  handledMessages  ContactMessage[]
+}
+
+model Profile {
+  userId          String    @id
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  neetYear        Int?
+  score           Int?
+  rank            Int?
+  rankIsEstimated Boolean   @default(false)
+  categoryCode    String? // General / EWS / OBC-NCL / SC / ST (AIQ codes); state-specific codes map at prediction time
+  pwd             Boolean   @default(false)
+  domicileStateId String?
+  domicileState   State?    @relation(fields: [domicileStateId], references: [id])
+  courses         Course[]  @default([MBBS, BDS])
+  alertMode       AlertMode @default(digest)
+  onboardedAt     DateTime?
+  updatedAt       DateTime  @updatedAt
+
+  /// Counsellings the student follows: drives alerts, Home buckets and default filters.
+  counsellings Counselling[] @relation("ProfileCounsellings")
+}
+
+/// Free / Predictor / Companion. Feature access lives in PlanFeature, edited in Admin → Plans & access.
+model Plan {
+  id                String    @id @default(cuid())
+  slug              String    @unique
+  name              String
+  displayPrice      String? // shown on Pricing; no checkout in the MVP
+  defaultValidUntil DateTime?
+  showOnPricing     Boolean   @default(true)
+  sortOrder         Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  features        PlanFeature[]
+  subscriptions   Subscription[]
+  upgradeRequests UpgradeRequest[]
+  announcements   Announcement[]   @relation("AnnouncementPlans")
+  applications    Application[]    @relation("ApplicationPlans")
+}
+
+/// One row per (plan, feature key). Keys are listed in lib/access/features.ts.
+model PlanFeature {
+  planId  String
+  plan    Plan    @relation(fields: [planId], references: [id], onDelete: Cascade)
+  feature String
+  enabled Boolean @default(false)
+  /// For limited features (e.g. "top5", "aiq_only", "samples"); null = no limit.
+  limit   String?
+
+  @@id([planId, feature])
+}
+
+/// A plan assignment by staff. The current plan = latest non-revoked row whose window covers now; else Free.
+model Subscription {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation("SubscriptionUser", fields: [userId], references: [id], onDelete: Cascade)
+  planId       String
+  plan         Plan      @relation(fields: [planId], references: [id])
+  startsAt     DateTime  @default(now())
+  endsAt       DateTime?
+  note         String?
+  assignedById String?
+  assignedBy   User?     @relation("SubscriptionAssigner", fields: [assignedById], references: [id])
+  revokedAt    DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([userId, startsAt])
+}
+
+enum RequestStatus {
+  open
+  handled
+  dismissed
+}
+
+model UpgradeRequest {
+  id          String        @id @default(cuid())
+  userId      String
+  user        User          @relation("UpgradeRequester", fields: [userId], references: [id], onDelete: Cascade)
+  planId      String
+  plan        Plan          @relation(fields: [planId], references: [id])
+  contactVia  String // phone / email / whatsapp
+  phone       String?
+  message     String?
+  status      RequestStatus @default(open)
+  handledById String?
+  handledBy   User?         @relation("UpgradeHandler", fields: [handledById], references: [id])
+  handledAt   DateTime?
+  createdAt   DateTime      @default(now())
+
+  @@index([status, createdAt])
+}
+
+// ─────────────────────────────── Reference data ───────────────────────────────
+
+model State {
+  id   String @id @default(cuid())
+  code String @unique // UP, MH, KA, RJ, TN, ...
+  name String
+
+  colleges     College[]
+  counsellings Counselling[]
+  profiles     Profile[]
+}
+
+enum CounsellingKind {
+  aiq
+  state
+}
+
+/// MCC AIQ or a state counselling. Its rounds, seat types and categories feed every filter.
+model Counselling {
+  id          String          @id @default(cuid())
+  code        String          @unique // MCC_AIQ, UP, MH, ...
+  name        String
+  kind        CounsellingKind
+  stateId     String?
+  state       State?          @relation(fields: [stateId], references: [id])
+  officialUrl String?
+  active      Boolean         @default(true)
+  sortOrder   Int             @default(0)
+
+  rounds        Round[]
+  seatTypes     SeatType[]
+  categories    Category[]
+  collegeCodes  CollegeCode[]
+  cutoffs       Cutoff[]
+  seats         SeatMatrix[]
+  batches       ImportBatch[]
+  summaries     ClosingRankSummary[]
+  followers     Profile[]            @relation("ProfileCounsellings")
+  announcements Announcement[]       @relation("AnnouncementCounsellings")
+  applications  Application[]        @relation("ApplicationCounsellings")
+}
+
+model Round {
+  id            String      @id @default(cuid())
+  counsellingId String
+  counselling   Counselling @relation(fields: [counsellingId], references: [id], onDelete: Cascade)
+  code          String // R1, R2, R3, STRAY, ...
+  name          String
+  isStray       Boolean     @default(false)
+  sortOrder     Int         @default(0)
+
+  cutoffs Cutoff[]
+  batches ImportBatch[]
+
+  @@unique([counsellingId, code])
+}
+
+model SeatType {
+  id               String      @id @default(cuid())
+  counsellingId    String
+  counselling      Counselling @relation(fields: [counsellingId], references: [id], onDelete: Cascade)
+  code             String // AIQ, DEEMED, CU, ESIC, AIIMS, JIPMER, NRI, GOVT, PVT, ...
+  name             String
+  requiresDomicile Boolean     @default(false)
+  sortOrder        Int         @default(0)
+
+  cutoffs   Cutoff[]
+  seats     SeatMatrix[]
+  summaries ClosingRankSummary[]
+  shortlist ShortlistItem[]
+
+  @@unique([counsellingId, code])
+}
+
+model Category {
+  id            String      @id @default(cuid())
+  counsellingId String
+  counselling   Counselling @relation(fields: [counsellingId], references: [id], onDelete: Cascade)
+  code          String // GN, EWS, OBC-NCL, SC, ST, plus state-specific
+  name          String
+  sortOrder     Int         @default(0)
+
+  cutoffs   Cutoff[]
+  seats     SeatMatrix[]
+  summaries ClosingRankSummary[]
+
+  @@unique([counsellingId, code])
+}
+
+enum Ownership {
+  govt
+  private
+  deemed
+  central
+  aiims
+  esic
+  other
+}
+
+model College {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  shortName   String?
+  aliases     String[]  @default([])
+  stateId     String
+  state       State     @relation(fields: [stateId], references: [id])
+  city        String?
+  ownership   Ownership
+  established Int?
+  courses     Course[]
+  website     String?
+  imageUrl    String?
+  /// Rich text (Tiptap JSON) for the Overview tab.
+  overview    Json?
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  codes     CollegeCode[]
+  fees      CollegeFee[]
+  cutoffs   Cutoff[]
+  seats     SeatMatrix[]
+  summaries ClosingRankSummary[]
+  shortlist ShortlistItem[]
+
+  @@index([stateId])
+}
+
+/// The code a counselling uses for a college in its PDFs. Imports match on this first, then on name/aliases.
+model CollegeCode {
+  counsellingId String
+  counselling   Counselling @relation(fields: [counsellingId], references: [id], onDelete: Cascade)
+  code          String
+  collegeId     String
+  college       College     @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@id([counsellingId, code])
+  @@index([collegeId])
+}
+
+model CollegeFee {
+  id         String  @id @default(cuid())
+  collegeId  String
+  college    College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  year       Int
+  quotaLabel String // Govt / Management / NRI / Deemed ...
+  tuition    Int? // ₹ per year
+  hostel     Int?
+  other      Int?
+  bondAmount Int?
+  bondYears  Int?
+  stipend    Int? // ₹ per month
+
+  @@index([collegeId, year])
+}
+
+// ─────────────────────────────── Imported data ───────────────────────────────
+
+enum ImportKind {
+  cutoff
+  seat_matrix
+  marks_rank
+}
+
+enum ImportStatus {
+  preview
+  published
+  rolled_back
+  discarded
+}
+
+/// One uploaded file. Publishing marks it active for its scope and deactivates the previous one;
+/// rollback flips them back. Rows are never deleted on replace.
+model ImportBatch {
+  id            String       @id @default(cuid())
+  kind          ImportKind
+  counsellingId String?
+  counselling   Counselling? @relation(fields: [counsellingId], references: [id])
+  year          Int
+  roundId       String?
+  round         Round?       @relation(fields: [roundId], references: [id])
+  course        Course?
+  fileName      String
+  sourceNote    String?
+  status        ImportStatus @default(preview)
+  isActive      Boolean      @default(false)
+  rowCount      Int          @default(0)
+  /// Errors / warnings / unmatched rows found during preview.
+  report        Json?
+  uploadedById  String?
+  uploadedBy    User?        @relation(fields: [uploadedById], references: [id])
+  publishedAt   DateTime?
+  createdAt     DateTime     @default(now())
+
+  cutoffs Cutoff[]
+  seats   SeatMatrix[]
+
+  @@index([kind, counsellingId, year, roundId, course, isActive])
+}
+
+/// counselling + year + round + course + college + seat type + category + PwD → opening/closing rank.
+model Cutoff {
+  id            String      @id @default(cuid())
+  batchId       String
+  batch         ImportBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  counsellingId String
+  counselling   Counselling @relation(fields: [counsellingId], references: [id])
+  year          Int
+  roundId       String
+  round         Round       @relation(fields: [roundId], references: [id])
+  course        Course
+  collegeId     String
+  college       College     @relation(fields: [collegeId], references: [id])
+  seatTypeId    String
+  seatType      SeatType    @relation(fields: [seatTypeId], references: [id])
+  categoryId    String
+  category      Category    @relation(fields: [categoryId], references: [id])
+  pwd           Boolean     @default(false)
+  openingRank   Int?
+  closingRank   Int
+
+  @@index([counsellingId, course, year, roundId])
+  @@index([collegeId, year])
+  @@index([batchId])
+}
+
+model SeatMatrix {
+  id            String      @id @default(cuid())
+  batchId       String
+  batch         ImportBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  counsellingId String
+  counselling   Counselling @relation(fields: [counsellingId], references: [id])
+  year          Int
+  course        Course
+  collegeId     String
+  college       College     @relation(fields: [collegeId], references: [id])
+  seatTypeId    String
+  seatType      SeatType    @relation(fields: [seatTypeId], references: [id])
+  categoryId    String
+  category      Category    @relation(fields: [categoryId], references: [id])
+  pwd           Boolean     @default(false)
+  seats         Int
+
+  @@index([counsellingId, course, year])
+  @@index([collegeId, year])
+}
+
+/// Precomputed on publish (lib/predictor/summary.ts): the weighted closing rank per
+/// college × seat type × category × PwD, so a college prediction is one indexed query.
+model ClosingRankSummary {
+  counsellingId String
+  counselling   Counselling @relation(fields: [counsellingId], references: [id], onDelete: Cascade)
+  course        Course
+  collegeId     String
+  college       College     @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  seatTypeId    String
+  seatType      SeatType    @relation(fields: [seatTypeId], references: [id], onDelete: Cascade)
+  categoryId    String
+  category      Category    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  pwd           Boolean
+  /// Weighted closing rank of the latest main round (R1–R3) with data: "C" in the spec.
+  mainClosing   Int
+  mainRoundCode String
+  /// Weighted stray-round closing rank, if any.
+  strayClosing  Int?
+  yearsUsed     Int
+  /// Per-year, per-round closing ranks shown in the expanded result row.
+  detail        Json
+  computedAt    DateTime    @default(now())
+
+  @@id([counsellingId, course, collegeId, seatTypeId, categoryId, pwd])
+  @@index([counsellingId, course, categoryId, pwd, mainClosing])
+}
+
+model MarksRankYear {
+  year              Int     @id
+  totalCandidates   Int?
+  useInPredictor    Boolean @default(true)
+  /// Qualifying percentile/score per category, e.g. { "GN": 144, "OBC": 113 }.
+  qualifyingCutoffs Json?
+  /// Category share for the optional category-rank estimate.
+  categoryShares    Json?
+
+  points MarksRankPoint[]
+}
+
+model MarksRankPoint {
+  year  Int
+  yr    MarksRankYear @relation(fields: [year], references: [year], onDelete: Cascade)
+  score Int
+  rank  Int
+
+  @@id([year, score])
+}
+
+/// Singleton row (id = 1), edited by a super admin in Admin → Predictor settings.
+model PredictorSettings {
+  id                 Int      @id @default(1)
+  /// { "2026": 0.5, "2025": 0.3, "2024": 0.2 }
+  yearWeights        Json
+  rankMargin         Int      @default(1500)
+  expectedCandidates Int?
+  goodPct            Int      @default(90)
+  mayPct             Int      @default(115)
+  disclaimer         String
+  updatedById        String?
+  updatedAt          DateTime @updatedAt
+}
+
+// ─────────────────────────────── Student activity ───────────────────────────────
+
+enum PredictionKind {
+  rank
+  college
+}
+
+model Prediction {
+  id        String         @id @default(cuid())
+  userId    String?
+  user      User?          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      PredictionKind
+  input     Json
+  /// Summary only (range, bucket counts); full college lists are recomputed on view.
+  result    Json
+  createdAt DateTime       @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model ShortlistItem {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  collegeId  String
+  college    College   @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  course     Course
+  seatTypeId String?
+  seatType   SeatType? @relation(fields: [seatTypeId], references: [id], onDelete: SetNull)
+  position   Int
+  note       String?
+  createdAt  DateTime  @default(now())
+
+  @@unique([userId, collegeId, course])
+  @@index([userId, position])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String // announcement, application_opens, application_ends, plan_activated, ...
+  title     String
+  body      String?
+  href      String?
+  readAt    DateTime?
+  emailedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt, createdAt])
+}
+
+// ─────────────────────────────── Content ───────────────────────────────
+
+enum ContentStatus {
+  draft
+  scheduled
+  published
+  archived
+}
+
+enum AnnouncementCategory {
+  notice
+  result
+  schedule_change
+  seat_matrix
+  general
+}
+
+model Announcement {
+  id          String               @id @default(cuid())
+  slug        String               @unique
+  title       String
+  summary     String
+  body        Json?
+  category    AnnouncementCategory @default(notice)
+  officialUrl String?
+  attachments Json? // [{ name, publicId }]
+  course      Course?
+  pinned      Boolean              @default(false)
+  status      ContentStatus        @default(draft)
+  publishAt   DateTime?
+  publishedAt DateTime?
+  notify      Boolean              @default(true)
+  notifiedAt  DateTime?
+  createdById String?
+  updatedById String?
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  counsellings Counselling[] @relation("AnnouncementCounsellings")
+  plans        Plan[]        @relation("AnnouncementPlans")
+
+  @@index([status, publishedAt])
+}
+
+model Application {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  title       String
+  kind        String // counselling registration, college, scholarship, ...
+  summary     String?
+  body        Json?
+  officialUrl String
+  fee         String?
+  course      Course?
+  opensAt     DateTime
+  closesAt    DateTime
+  extendedTo  DateTime?
+  status      ContentStatus @default(draft)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  counsellings Counselling[]         @relation("ApplicationCounsellings")
+  plans        Plan[]                @relation("ApplicationPlans")
+  reminders    ApplicationReminder[]
+
+  @@index([status, closesAt])
+}
+
+model ApplicationReminder {
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  createdAt     DateTime    @default(now())
+
+  @@id([userId, applicationId])
+}
+
+model Ebook {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  title        String
+  description  String?
+  coverUrl     String?
+  /// Cloudinary public id of the PDF, delivery type "authenticated". Served only via /api/ebooks/[id]/file.
+  filePublicId String
+  pages        Int?
+  isSample     Boolean       @default(false)
+  downloadable Boolean       @default(false)
+  pinned       Boolean       @default(false)
+  status       ContentStatus @default(draft)
+  publishedAt  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model VideoPlaylist {
+  id                String        @id @default(cuid())
+  title             String
+  description       String?
+  youtubePlaylistId String?       @unique
+  sortOrder         Int           @default(0)
+  status            ContentStatus @default(draft)
+  createdAt         DateTime      @default(now())
+
+  videos Video[]
+}
+
+model Video {
+  id           String         @id @default(cuid())
+  youtubeId    String
+  title        String
+  channelName  String?
+  isOurs       Boolean        @default(true)
+  durationSec  Int?
+  thumbnailUrl String?
+  playlistId   String?
+  playlist     VideoPlaylist? @relation(fields: [playlistId], references: [id], onDelete: SetNull)
+  position     Int            @default(0)
+  isFree       Boolean        @default(false)
+  available    Boolean        @default(true)
+  checkedAt    DateTime?
+  status       ContentStatus  @default(published)
+  createdAt    DateTime       @default(now())
+
+  @@unique([playlistId, youtubeId])
+}
+
+model Webinar {
+  id                 String        @id @default(cuid())
+  title              String
+  description        String?
+  speaker            String?
+  startsAt           DateTime
+  durationMin        Int           @default(60)
+  joinUrl            String?
+  recordingYoutubeId String?
+  status             ContentStatus @default(draft)
+  createdAt          DateTime      @default(now())
+
+  reminders WebinarReminder[]
+}
+
+model WebinarReminder {
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  webinarId String
+  webinar   Webinar @relation(fields: [webinarId], references: [id], onDelete: Cascade)
+
+  @@id([userId, webinarId])
+}
+
+// ─────────────────────────────── Site & ops ───────────────────────────────
+
+model ContactMessage {
+  id          String        @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  subject     String?
+  message     String
+  status      RequestStatus @default(open)
+  handledById String?
+  handledBy   User?         @relation(fields: [handledById], references: [id])
+  createdAt   DateTime      @default(now())
+
+  @@index([status, createdAt])
+}
+
+/// Editable site copy and settings (landing blocks, FAQ, digest time, support email ...).
+model SiteContent {
+  key         String   @id
+  value       Json
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+}
+
+/// Every staff write: who, what, before/after. Shown as "History" on edit pages.
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action    String // create / update / delete / publish / rollback / assign_plan ...
+  entity    String
+  entityId  String?
+  before    Json?
+  after     Json?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId, createdAt])
+}
+
+/// Anonymous-safe usage events for Admin → Dashboard (predictions run, ebook opens, video plays ...).
+model Event {
+  id        String   @id @default(cuid())
+  userId    String?
+  kind      String
+  refId     String?
+  createdAt DateTime @default(now())
+
+  @@index([kind, createdAt])
+}

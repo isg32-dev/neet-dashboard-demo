@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Applications and deadlines</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>:root{--bg:#f6f6fb;--surface:#ffffff;--surface-2:#f0f0f8;--border:#e6e6f1;--border-strong:#d3d3e4;--fg:#14142b;--muted:#6a6a86;--subtle:#9a9ab3;--brand:#4f46e5;--brand-fg:#ffffff;--brand-soft:#eceafe;--accent:#f59e0b;--accent-soft:#fff4dc;--accent-fg:#9a5b00;--success:#12a56b;--success-soft:#dff6ec;--danger:#dc3c4a;--danger-soft:#fde7e9;--info:#0b86d6;--info-soft:#dff1fc;--ring:rgba(79,70,229,.35);--shadow-sm:0 1px 2px rgba(20,20,43,.05);--shadow-md:0 6px 20px -8px rgba(20,20,43,.18);--shadow-lg:0 24px 48px -20px rgba(20,20,43,.28);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}
+body{background:var(--bg)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--fg)}a:hover{color:var(--muted)}
+.card{border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:12px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:var(--brand-fg);box-sizing:border-box;white-space:nowrap}
+.btn:hover{color:var(--brand-fg);background:var(--brand)}
+.btn.o{background:var(--surface);color:var(--fg);border-color:var(--border)}
+.btn.o:hover{background:var(--surface-2);color:var(--fg)}
+.btn.sm{height:32px;padding:0 10px;font-size:13px}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid var(--border);color:var(--fg);background:var(--surface);white-space:nowrap}
+.sub{font-size:13px;color:var(--muted)}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:var(--surface-2);border-radius:14px;flex-wrap:wrap}
+.tab{height:32px;padding:0 12px;border-radius:12px;border:0;background:transparent;font:500 13px 'Geist',sans-serif;color:var(--muted);cursor:pointer}
+.tab.on{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(20,20,43,.1)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px dashed var(--border-strong);border-radius:12px;font:500 13px 'Geist',sans-serif;background:var(--surface);color:var(--fg);cursor:pointer}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bg); color: var(--fg); font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; min-height: 1100px;">
+  <div style="flex: 1 1 240px; background: var(--bg); border-right: 1px solid var(--border);">
+    <dc-import name="StudentSidebar" active="applications" plan="companion" hint-size="100%,980px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <dc-import name="StudentTopbar" title="Applications &amp; deadlines" crumb="Updates" plan-chip="Companion · till 31 Dec" hint-size="100%,64px"></dc-import>
+    <main style="box-sizing: border-box; width: 100%; max-width: 1120px; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+      <section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+        <div class="tabs" role="tablist" aria-label="Status">
+          <button class="tab on" type="button" role="tab" aria-selected="true">Open now (4)</button>
+          <button class="tab" type="button" role="tab" aria-selected="false">Closing soon (2)</button>
+          <button class="tab" type="button" role="tab" aria-selected="false">Upcoming (6)</button>
+          <button class="tab" type="button" role="tab" aria-selected="false">Closed</button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="View">
+          <button class="tab on" type="button" role="tab" aria-selected="true">List</button>
+          <button class="tab" type="button" role="tab" aria-selected="false">Calendar</button>
+        </div>
+      </section>
+      <section style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <button class="chip" type="button">Counselling <span class="badge" style="height: 20px;">My states (3)</span></button>
+        <button class="chip" type="button">+ Type</button>
+        <a href="#" style="font-size: 13px;">Clear</a>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 12px;">
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+          <article class="card" style="padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+            <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+                <span class="badge">{{it.counselling}}</span>
+                <span class="badge">{{it.type}}</span>
+                <span class="badge" style="background: {{it.statusBg}}; color: {{it.statusFg}}; border-color: {{it.statusBg}};">{{it.status}}</span>
+              </div>
+              <span style="font-size: 15px; font-weight: 600;">{{it.title}}</span>
+              <span class="sub">{{it.dates}}</span>
+              <span class="sub">{{it.note}}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
+              <span style="font-size: 13px; font-weight: 600; color: {{it.cdColor}};">{{it.countdown}}</span>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn o sm" type="button">{{it.remind}}</button>
+                <a class="btn sm" href="#">Official site ↗</a>
+              </div>
+            </div>
+          </article>
+        </sc-for>
+      </section>
+
+      <section style="display: flex; flex-wrap: wrap; gap: 16px;">
+        <div class="card" style="flex: 1 1 360px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 14px; font-weight: 600;">Calendar view (other tab)</span>
+          <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; font-size: 12px; text-align: center;">
+            <span class="sub">M</span><span class="sub">T</span><span class="sub">W</span><span class="sub">T</span><span class="sub">F</span><span class="sub">S</span><span class="sub">S</span>
+            <span style="padding: 6px 0;">14</span><span style="padding: 6px 0;">15</span><span style="padding: 6px 0; border-radius: 12px; background: var(--surface-2);">16 •</span><span style="padding: 6px 0;">17</span><span style="padding: 6px 0; border-radius: 12px; background: var(--brand); color: var(--brand-fg);">18 •</span><span style="padding: 6px 0;">19</span><span style="padding: 6px 0;">20</span>
+            <span style="padding: 6px 0; border-radius: 12px; background: var(--surface-2);">21 •</span><span style="padding: 6px 0;">22</span><span style="padding: 6px 0;">23</span><span style="padding: 6px 0; border-radius: 12px; background: var(--surface-2);">24 •</span><span style="padding: 6px 0;">25</span><span style="padding: 6px 0;">26</span><span style="padding: 6px 0;">27</span>
+          </div>
+          <span class="sub">Dots mark dates. Clicking a day lists its items below the grid.</span>
+        </div>
+        <div class="card" style="flex: 1 1 300px; padding: 16px; display: flex; flex-direction: column; gap: 6px; border-style: dashed;">
+          <span style="font-size: 14px; font-weight: 600;">Empty state</span>
+          <span class="sub">“Nothing open right now. Schedules usually come out after NEET results.” Admins can edit this text.</span>
+          <span class="sub">Announcements uses this same layout: a feed of cards with tags, Read more, Official link ↗ and a read/unread dot.</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const open = { statusBg: 'var(--success-soft)', statusFg: 'var(--success)' };
+    const soon = { statusBg: 'var(--danger-soft)', statusFg: 'var(--danger)' };
+    const items = [
+      Object.assign({ counselling: 'Uttar Pradesh', type: 'Registration', status: 'Closing soon', title: 'UP NEET UG 2027 Round 1 registration', dates: '12 Jul, 10:00 AM → 18 Jul, 11:59 PM', note: 'Register and pay the fee on the DGME portal. Keep the domicile certificate ready.', countdown: 'Closes in 2 d 4 h', cdColor: 'var(--danger)', remind: '✓ Reminder on' }, soon),
+      Object.assign({ counselling: 'MCC AIQ', type: 'Choice filling', status: 'Open', title: 'MCC Round 1 choice filling and locking', dates: '16 Jul, 10:00 AM → 21 Jul, 5:00 PM', note: 'Locking opens on the last day from 2:00 PM.', countdown: 'Closes in 5 d', cdColor: 'var(--fg)', remind: 'Remind me' }, open),
+      Object.assign({ counselling: 'Maharashtra', type: 'Registration', status: 'Open', title: 'Maharashtra CET Cell MBBS/BDS registration', dates: '10 Jul → 24 Jul', note: '', countdown: 'Closes in 8 d', cdColor: 'var(--fg)', remind: 'Remind me' }, open),
+      Object.assign({ counselling: 'Karnataka', type: 'Document verification', status: 'Open', title: 'KEA document verification for NEET candidates', dates: '15 Jul → 26 Jul', note: 'Slot booking needed.', countdown: 'Closes in 10 d', cdColor: 'var(--fg)', remind: 'Remind me' }, open)
+    ];
+    return { items };
+  }
+}
+</script>
+</body>
+</html>

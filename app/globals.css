@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Theme: AI Compass tokens (../ai-dashboard/app/globals.css), shared with the wireframes.
+ * Light by default; dark follows the OS unless [data-theme] on <html> overrides it.
+ *
+ * Layer 1, `--ac-*`: the raw AI Compass palette. Change colours here only.
+ * Layer 2, shadcn variables (--primary, --muted, ...): mapped from the palette, so every
+ *          generated component in components/ui picks up the theme untouched.
+ * Layer 3, our own utilities (bg-surface, text-brand, bg-brand-soft, text-success, ...).
+ *
+ * Names to watch: shadcn's `muted` is a *background* (AI Compass `surface-2`) and
+ * `accent` is the hover background. AI Compass's muted *text* is `text-muted-foreground`,
+ * and its amber is `warn` here.
+ */
+
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+}
+
+:root {
+  --ac-bg: #f6f6fb;
+  --ac-surface: #ffffff;
+  --ac-surface-2: #f0f0f8;
+  --ac-border: #e6e6f1;
+  --ac-border-strong: #d3d3e4;
+  --ac-fg: #14142b;
+  --ac-muted: #6a6a86;
+  --ac-subtle: #9a9ab3;
+  --ac-brand: #4f46e5;
+  --ac-brand-fg: #ffffff;
+  --ac-brand-soft: #eceafe;
+  --ac-warn: #f59e0b;
+  --ac-warn-soft: #fff4dc;
+  --ac-warn-fg: #9a5b00;
+  --ac-success: #12a56b;
+  --ac-success-soft: #dff6ec;
+  --ac-danger: #dc3c4a;
+  --ac-danger-soft: #fde7e9;
+  --ac-info: #0b86d6;
+  --ac-info-soft: #dff1fc;
+  --ac-ring: rgba(79, 70, 229, 0.35);
+  --ac-shadow-sm: 0 1px 2px rgba(20, 20, 43, 0.05);
+  --ac-shadow-md: 0 6px 20px -8px rgba(20, 20, 43, 0.18);
+  --ac-shadow-lg: 0 24px 48px -20px rgba(20, 20, 43, 0.28);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ac-bg: #0a0a17;
+    --ac-surface: #12122a;
+    --ac-surface-2: #1a1a38;
+    --ac-border: #25254a;
+    --ac-border-strong: #35356a;
+    --ac-fg: #f1f1fb;
+    --ac-muted: #a3a3c2;
+    --ac-subtle: #75759a;
+    --ac-brand: #8b83ff;
+    --ac-brand-fg: #0a0a17;
+    --ac-brand-soft: #23214f;
+    --ac-warn: #fbbf24;
+    --ac-warn-soft: #3a2f10;
+    --ac-warn-fg: #fbbf24;
+    --ac-success: #34d399;
+    --ac-success-soft: #0f3326;
+    --ac-danger: #fb7185;
+    --ac-danger-soft: #3d1620;
+    --ac-info: #38bdf8;
+    --ac-info-soft: #0f2f45;
+    --ac-ring: rgba(139, 131, 255, 0.45);
+    --ac-shadow-md: 0 6px 20px -8px rgba(0, 0, 0, 0.6);
+    --ac-shadow-lg: 0 24px 48px -20px rgba(0, 0, 0, 0.8);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ac-bg: #0a0a17;
+  --ac-surface: #12122a;
+  --ac-surface-2: #1a1a38;
+  --ac-border: #25254a;
+  --ac-border-strong: #35356a;
+  --ac-fg: #f1f1fb;
+  --ac-muted: #a3a3c2;
+  --ac-subtle: #75759a;
+  --ac-brand: #8b83ff;
+  --ac-brand-fg: #0a0a17;
+  --ac-brand-soft: #23214f;
+  --ac-warn: #fbbf24;
+  --ac-warn-soft: #3a2f10;
+  --ac-warn-fg: #fbbf24;
+  --ac-success: #34d399;
+  --ac-success-soft: #0f3326;
+  --ac-danger: #fb7185;
+  --ac-danger-soft: #3d1620;
+  --ac-info: #38bdf8;
+  --ac-info-soft: #0f2f45;
+  --ac-ring: rgba(139, 131, 255, 0.45);
+  --ac-shadow-md: 0 6px 20px -8px rgba(0, 0, 0, 0.6);
+  --ac-shadow-lg: 0 24px 48px -20px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+/* Layer 2: shadcn variables, all derived from the palette. */
+:root {
+  --background: var(--ac-bg);
+  --foreground: var(--ac-fg);
+  --card: var(--ac-surface);
+  --card-foreground: var(--ac-fg);
+  --popover: var(--ac-surface);
+  --popover-foreground: var(--ac-fg);
+  --primary: var(--ac-brand);
+  --primary-foreground: var(--ac-brand-fg);
+  --secondary: var(--ac-surface-2);
+  --secondary-foreground: var(--ac-fg);
+  --muted: var(--ac-surface-2);
+  --muted-foreground: var(--ac-muted);
+  --accent: var(--ac-surface-2);
+  --accent-foreground: var(--ac-fg);
+  --destructive: var(--ac-danger);
+  --border: var(--ac-border);
+  --input: var(--ac-border-strong);
+  --ring: var(--ac-brand);
+  --chart-1: var(--ac-brand);
+  --chart-2: var(--ac-info);
+  --chart-3: var(--ac-success);
+  --chart-4: var(--ac-warn);
+  --chart-5: var(--ac-danger);
+  --radius: 0.75rem;
+  --sidebar: var(--ac-surface);
+  --sidebar-foreground: var(--ac-fg);
+  --sidebar-primary: var(--ac-brand);
+  --sidebar-primary-foreground: var(--ac-brand-fg);
+  --sidebar-accent: var(--ac-brand-soft);
+  --sidebar-accent-foreground: var(--ac-brand);
+  --sidebar-border: var(--ac-border);
+  --sidebar-ring: var(--ac-brand);
+}
+
+@theme inline {
+  /* shadcn */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Layer 3: AI Compass names for our own markup */
+  --color-surface: var(--ac-surface);
+  --color-surface-2: var(--ac-surface-2);
+  --color-border-strong: var(--ac-border-strong);
+  --color-fg: var(--ac-fg);
+  --color-subtle: var(--ac-subtle);
+  --color-brand: var(--ac-brand);
+  --color-brand-fg: var(--ac-brand-fg);
+  --color-brand-soft: var(--ac-brand-soft);
+  --color-warn: var(--ac-warn);
+  --color-warn-soft: var(--ac-warn-soft);
+  --color-warn-fg: var(--ac-warn-fg);
+  --color-success: var(--ac-success);
+  --color-success-soft: var(--ac-success-soft);
+  --color-danger: var(--ac-danger);
+  --color-danger-soft: var(--ac-danger-soft);
+  --color-info: var(--ac-info);
+  --color-info-soft: var(--ac-info-soft);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+
+  --shadow-card: var(--ac-shadow-sm);
+  --shadow-pop: var(--ac-shadow-md);
+  --shadow-float: var(--ac-shadow-lg);
+
+  /* --radius 12px: buttons/inputs (lg/xl), cards 16px (2xl) as in AI Compass. */
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.333);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.5);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    background: var(--ac-bg);
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--ac-brand-soft);
+    color: var(--ac-fg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ac-brand);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

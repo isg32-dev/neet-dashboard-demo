@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Announcement editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>:root{--bg:#f6f6fb;--surface:#ffffff;--surface-2:#f0f0f8;--border:#e6e6f1;--border-strong:#d3d3e4;--fg:#14142b;--muted:#6a6a86;--subtle:#9a9ab3;--brand:#4f46e5;--brand-fg:#ffffff;--brand-soft:#eceafe;--accent:#f59e0b;--accent-soft:#fff4dc;--accent-fg:#9a5b00;--success:#12a56b;--success-soft:#dff6ec;--danger:#dc3c4a;--danger-soft:#fde7e9;--info:#0b86d6;--info-soft:#dff1fc;--ring:rgba(79,70,229,.35);--shadow-sm:0 1px 2px rgba(20,20,43,.05);--shadow-md:0 6px 20px -8px rgba(20,20,43,.18);--shadow-lg:0 24px 48px -20px rgba(20,20,43,.28);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}
+body{background:var(--bg)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--fg)}a:hover{color:var(--muted)}
+.card{border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:12px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:var(--brand-fg);box-sizing:border-box;white-space:nowrap}
+.btn:hover{color:var(--brand-fg);background:var(--brand)}
+.btn.o{background:var(--surface);color:var(--fg);border-color:var(--border)}
+.btn.o:hover{background:var(--surface-2);color:var(--fg)}
+.btn.d{background:var(--surface);color:var(--danger);border-color:var(--danger-soft)}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid var(--border);color:var(--fg);background:var(--surface);white-space:nowrap}
+.sub{font-size:13px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.input{height:40px;border:1px solid var(--border);border-radius:12px;padding:0 10px;font:14px 'Geist',sans-serif;color:var(--fg);background:var(--surface);box-sizing:border-box;width:100%}
+.help{font-size:12px;font-weight:400;color:var(--muted)}
+.tb{width:30px;height:30px;border:0;border-radius:12px;background:transparent;font:600 13px 'Geist',sans-serif;cursor:pointer;color:var(--fg)}
+.cbl{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:400}
+.cbl input{accent-color:var(--brand);width:16px;height:16px}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bg); color: var(--fg); font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; min-height: 1150px;">
+  <div style="flex: 1 1 240px; background: var(--bg); border-right: 1px solid var(--border);">
+    <dc-import name="AdminSidebar" active="announcements" hint-size="100%,980px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <header style="min-height: 56px; padding: 10px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); background: var(--surface);">
+      <span class="sub">Admin</span><span class="sub">/</span><a href="#" class="sub">Announcements</a><span class="sub">/</span><span style="font-size: 14px; font-weight: 600; flex-grow: 1;">New announcement</span>
+      <span class="badge">Draft · autosaved 20 s ago</span>
+    </header>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; padding: 24px; align-items: flex-start;">
+      <form action="#" style="flex: 3 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+        <section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+          <label class="field">Title<input class="input" value="UP NEET UG counselling 2027: Round 1 registration opens"></label>
+          <label class="field">Summary <span class="help">Shown on cards and in emails · 112 / 200</span><textarea class="input" style="height: 64px; padding: 8px 10px; resize: vertical;">Register on the official DGME portal before 18 Jul. Fee ₹2,000 (UR/OBC).</textarea></label>
+          <div class="field">Full text
+            <div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden;">
+              <div style="display: flex; gap: 2px; padding: 4px; border-bottom: 1px solid var(--border); background: var(--bg);" role="toolbar" aria-label="Formatting">
+                <button class="tb" type="button" aria-label="Heading">H</button><button class="tb" type="button" aria-label="Bold">B</button><button class="tb" type="button" aria-label="Italic" style="font-style: italic;">I</button><button class="tb" type="button" aria-label="Bulleted list">•</button><button class="tb" type="button" aria-label="Link">↗</button><button class="tb" type="button" aria-label="Table">▦</button>
+              </div>
+              <div style="min-height: 140px; padding: 12px; font-size: 14px; font-weight: 400; line-height: 1.6;">Steps: 1. Register 2. Pay the fee 3. Upload documents. [Rich text written by the admin]</div>
+            </div>
+          </div>
+          <label class="field">Official link<input class="input" value="https://[official-portal]/" type="url"></label>
+          <div class="field">Attachments<div style="border: 1px dashed var(--border-strong); border-radius: 14px; padding: 16px; text-align: center; font-size: 13px; font-weight: 400; color: var(--muted);">Drop a PDF or <a href="#">browse</a></div></div>
+        </section>
+
+        <section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+          <span style="font-size: 15px; font-weight: 600;">Tags &amp; visibility</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <label class="field" style="flex: 1 1 200px;">Category<select class="input"><option>Notice</option><option>Result</option><option>Schedule change</option><option>Seat matrix</option><option>General</option></select></label>
+            <label class="field" style="flex: 1 1 200px;">Course<select class="input"><option>MBBS + BDS</option><option>MBBS</option><option>BDS</option></select></label>
+          </div>
+          <div class="field">Counselling / state
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border: 1px solid var(--border); border-radius: 12px; min-height: 36px; box-sizing: border-box; align-items: center;">
+              <span class="badge">Uttar Pradesh <button type="button" aria-label="Remove Uttar Pradesh" style="border: 0; background: none; cursor: pointer; padding: 0;">×</button></span>
+              <input placeholder="Add…" aria-label="Add counselling tag" style="border: 0; outline: none; font: 13px 'Geist', sans-serif; flex-grow: 1; min-width: 80px;">
+            </div>
+          </div>
+          <fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;">
+            <legend style="font-size: 14px; font-weight: 500; padding: 0 0 6px;">Visible to plans</legend>
+            <div style="display: flex; gap: 18px; flex-wrap: wrap;"><label class="cbl"><input type="checkbox" checked> Free</label><label class="cbl"><input type="checkbox" checked> Predictor</label><label class="cbl"><input type="checkbox" checked> Companion</label></div>
+          </fieldset>
+          <label class="cbl"><input type="checkbox"> Pin to top of feed</label>
+        </section>
+
+        <section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 15px; font-weight: 600;">Publishing</span>
+          <div style="display: flex; gap: 18px; flex-wrap: wrap;"><label class="cbl"><input type="radio" name="when" checked> Publish now</label><label class="cbl"><input type="radio" name="when"> Schedule <input class="input" placeholder="12 Jul 2027, 10:00 AM" style="width: 200px; height: 32px;"></label></div>
+          <label class="cbl"><input type="checkbox" checked> Notify students</label>
+          <span class="sub" style="padding-left: 24px;">≈ [n] students follow Uttar Pradesh. “Instant” users get an email now; the rest get it in tonight's digest. Sent once, on first publish.</span>
+        </section>
+
+        <section class="card" style="position: sticky; bottom: 16px; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; box-shadow: 0 8px 24px rgba(20,20,43,.08);">
+          <button class="btn d sm" type="button">Delete</button>
+          <span style="flex-grow: 1;"></span>
+          <button class="btn o sm" type="button">Save draft</button>
+          <button class="btn sm" type="button">Publish &amp; notify</button>
+        </section>
+      </form>
+
+      <aside style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px;" aria-label="Live preview">
+        <span class="sub" style="font-weight: 500;">Live preview: what students see</span>
+        <div class="card" style="padding: 16px; display: flex; gap: 12px;">
+          <span style="width: 8px; height: 8px; border-radius: 99px; background: var(--brand); margin-top: 6px; flex-shrink: 0;"></span>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <span style="font-size: 15px; font-weight: 600;">UP NEET UG counselling 2027: Round 1 registration opens</span>
+            <span class="sub">Register on the official DGME portal before 18 Jul. Fee ₹2,000 (UR/OBC).</span>
+            <span style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="badge">Uttar Pradesh</span><span class="badge">Notice</span><span class="sub">· just now</span></span>
+            <span style="display: flex; gap: 8px; margin-top: 4px;"><a class="btn o sm" href="#">Read more</a><a class="btn sm" href="#">Official link ↗</a></span>
+          </div>
+        </div>
+        <span class="sub" style="font-weight: 500; margin-top: 8px;">Email preview</span>
+        <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 13px;">
+          <span><span class="sub">Subject:</span> New for Uttar Pradesh: Round 1 registration opens</span>
+          <span class="sub">Hi {{name}}, … [summary] … View in dashboard · Official link · Manage alerts</span>
+        </div>
+        <div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 4px; border-style: dashed;">
+          <span style="font-size: 13px; font-weight: 600;">History (bottom of every edit page)</span>
+          <span class="sub">Created by Riya K. · 10:02 · Edited 10:05</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1150}}'>
+class Component extends DCLogic {
+  renderVals() { return { name: '{{name}}' }; }
+}
+</script>
+</body>
+</html>

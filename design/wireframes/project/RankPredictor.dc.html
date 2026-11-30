@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEET rank predictor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>:root{--bg:#f6f6fb;--surface:#ffffff;--surface-2:#f0f0f8;--border:#e6e6f1;--border-strong:#d3d3e4;--fg:#14142b;--muted:#6a6a86;--subtle:#9a9ab3;--brand:#4f46e5;--brand-fg:#ffffff;--brand-soft:#eceafe;--accent:#f59e0b;--accent-soft:#fff4dc;--accent-fg:#9a5b00;--success:#12a56b;--success-soft:#dff6ec;--danger:#dc3c4a;--danger-soft:#fde7e9;--info:#0b86d6;--info-soft:#dff1fc;--ring:rgba(79,70,229,.35);--shadow-sm:0 1px 2px rgba(20,20,43,.05);--shadow-md:0 6px 20px -8px rgba(20,20,43,.18);--shadow-lg:0 24px 48px -20px rgba(20,20,43,.28);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}
+body{background:var(--bg)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--fg)}a:hover{color:var(--muted)}
+.card{border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 18px;border-radius:12px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:var(--brand-fg);box-sizing:border-box;white-space:nowrap}
+.btn:hover{color:var(--brand-fg);background:var(--brand)}
+.btn.o{background:var(--surface);color:var(--fg);border-color:var(--border)}
+.btn.o:hover{background:var(--surface-2);color:var(--fg)}
+.btn.sm{height:40px;padding:0 16px}
+.sub{font-size:14px;color:var(--muted);line-height:1.5}
+.wrap{box-sizing:border-box;width:100%;max-width:880px;margin:0 auto;padding:0 24px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;flex:1 1 180px}
+.input{height:40px;border:1px solid var(--border);border-radius:12px;padding:0 12px;font:15px 'Geist',sans-serif;color:var(--fg);background:var(--surface);box-sizing:border-box;width:100%}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-weight:500;color:var(--muted);height:38px;padding:0 12px;border-bottom:1px solid var(--border);background:var(--bg)}
+table.t td{padding:10px 12px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+.nav a{font-size:14px;text-decoration:none;color:var(--fg)}
+</style>
+</helmet>
+<div style="background: var(--surface); color: var(--fg); font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px; padding-bottom: 64px;">
+  <header style="border-bottom: 1px solid var(--border);">
+    <div class="nav" style="box-sizing: border-box; max-width: 1160px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; min-height: 64px;">
+      <a href="Landing.dc.html" style="display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--fg);"><span style="width: 28px; height: 28px; border-radius: 12px; background: var(--brand); color: var(--brand-fg); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">NC</span>NEET Companion</a>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 20px; flex: 1 1 300px;"><a href="RankPredictor.dc.html" style="color: var(--fg); font-weight: 600;">Rank predictor</a><a href="CollegeWall.dc.html">College predictor</a><a href="Landing.dc.html">Pricing</a></nav>
+      <div style="display: flex; gap: 8px;"><a class="btn o sm" href="Signup.dc.html">Log in</a><a class="btn sm" href="Signup.dc.html">Get started</a></div>
+    </div>
+  </header>
+
+  <section class="wrap" style="display: flex; flex-direction: column; gap: 8px; padding-top: 16px;">
+    <h1 style="margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -0.03em;">NEET rank predictor</h1>
+    <p class="sub" style="margin: 0;">Free, no login needed. Based on the official marks-vs-rank data from the last 3 years.</p>
+  </section>
+
+  <form class="wrap" action="#">
+    <div class="card" style="padding: 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end;">
+      <label class="field">NEET score *<input class="input" value="612" inputmode="numeric" aria-describedby="score-help"><span id="score-help" style="font-size: 12px; font-weight: 400; color: var(--muted);">Out of 720</span></label>
+      <label class="field">Category (optional)<select class="input"><option>OBC-NCL</option><option>General</option><option>EWS</option><option>SC</option><option>ST</option></select><span style="font-size: 12px; font-weight: 400; color: var(--muted);">Adds your category rank</span></label>
+      <label class="field" style="flex-basis: 120px;">PwD<select class="input"><option>No</option><option>Yes</option></select><span style="font-size: 12px; color: transparent;">.</span></label>
+      <button class="btn" type="button" style="margin-bottom: 22px;">Predict</button>
+    </div>
+  </form>
+
+  <section class="wrap" aria-live="polite">
+    <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 18px; border-width: 2px; border-color: var(--brand);">
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end;">
+        <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 4px;">
+          <span class="sub">Expected All India Rank for 612</span>
+          <span style="font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;">8,900 – 10,700</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px;"><span class="sub">Percentile</span><span style="font-size: 22px; font-weight: 600;">~99.6</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px;"><span class="sub">OBC-NCL rank</span><span style="font-size: 22px; font-weight: 600;">3,100 – 3,800</span></div>
+      </div>
+      <p class="sub" style="margin: 0;">Ranks can shift ±10% depending on this year's total candidates.</p>
+      <details style="border-top: 1px solid var(--border); padding-top: 12px;">
+        <summary style="cursor: pointer; font-size: 14px; font-weight: 500;">How we calculated this</summary>
+        <div style="margin-top: 10px; overflow-x: auto;"><table class="t" style="min-width: 420px;"><thead><tr><th>Year</th><th>Rank at 612</th><th>Candidates</th><th>Weight</th></tr></thead><tbody><tr><td>2026</td><td>[rank]</td><td>[n]</td><td>50%</td></tr><tr><td>2025</td><td>[rank]</td><td>[n]</td><td>30%</td></tr><tr><td>2024</td><td>[rank]</td><td>[n]</td><td>20%</td></tr></tbody></table></div>
+      </details>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 16px; border-radius: 14px; background: var(--surface-2);">
+        <span style="font-size: 15px;"><strong>See which colleges you can get at this rank.</strong> <span class="sub">Free account, takes 30 seconds.</span></span>
+        <div style="display: flex; gap: 8px;"><button class="btn o sm" type="button">Copy link</button><a class="btn sm" href="Signup.dc.html">Sign up free</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="display: flex; flex-direction: column; gap: 12px;">
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;">
+      <h2 style="margin: 0; font-size: 20px; font-weight: 600;">Marks vs rank, 2026</h2>
+      <input class="input" placeholder="Jump to a score" aria-label="Jump to a score" style="width: 180px; height: 36px; font-size: 14px;">
+    </div>
+    <div class="card" style="overflow: hidden;"><div style="overflow-x: auto;"><table class="t" style="min-width: 420px;"><thead><tr><th>Score</th><th>All India Rank</th></tr></thead><tbody>
+      <tr><td>[score]</td><td>[rank]</td></tr><tr><td>[score]</td><td>[rank]</td></tr><tr><td>[score]</td><td>[rank]</td></tr><tr><td>[score]</td><td>[rank]</td></tr><tr><td colspan="2"><a href="#" style="font-size: 13px;">Show full table</a></td></tr>
+    </tbody></table></div></div>
+    <span class="sub" style="font-size: 13px;">Data comes from the admin panel (Marks vs Rank). If none is published, the form shows “Rank predictor will be available soon”.</span>
+  </section>
+
+  <section class="wrap" style="display: flex; flex-direction: column; gap: 4px;">
+    <h2 style="margin: 0 0 8px; font-size: 20px; font-weight: 600;">FAQs</h2>
+    <details style="border-bottom: 1px solid var(--border); padding: 12px 0;"><summary style="cursor: pointer; font-weight: 500;">How is NEET rank calculated?</summary></details>
+    <details style="border-bottom: 1px solid var(--border); padding: 12px 0;"><summary style="cursor: pointer; font-weight: 500;">Can my actual rank be different?</summary></details>
+    <details style="border-bottom: 1px solid var(--border); padding: 12px 0;"><summary style="cursor: pointer; font-weight: 500;">What rank do I need for a government MBBS seat?</summary></details>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

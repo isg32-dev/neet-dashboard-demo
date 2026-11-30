@@ -1,0 +1,54 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-11-29T20:30:00Z"},
+  "title": "NEET Companion Wireframes",
+  "launch": {"view": "canvas", "page": "student"},
+  "pages": [
+    {"id": "public", "name": "Public site"},
+    {"id": "student", "name": "Student dashboard"},
+    {"id": "admin", "name": "Admin panel"},
+    {"id": "components", "name": "Shared components"}
+  ],
+  "boards": {
+    "Landing.dc.html": {"x": 0, "y": 0, "w": 1280, "h": 2300, "title": "P1 · Landing", "page": "public", "expand": "fill", "is_interactive": true},
+    "RankPredictor.dc.html": {"x": 1360, "y": 0, "w": 1280, "h": 1500, "title": "P2 · Rank predictor (public)", "page": "public", "expand": "fill", "is_interactive": true},
+    "CollegeWall.dc.html": {"x": 2720, "y": 0, "w": 1280, "h": 1150, "title": "P3 · College predictor → login wall", "page": "public", "expand": "fill", "is_interactive": true},
+    "Signup.dc.html": {"x": 4080, "y": 0, "w": 1280, "h": 820, "title": "P5 · Sign up", "page": "public", "expand": "fill", "is_interactive": true},
+
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1280, "h": 1250, "title": "S1 · Home", "page": "student", "expand": "fill", "is_interactive": true},
+    "CollegePredictor.dc.html": {"x": 1360, "y": 0, "w": 1280, "h": 1450, "title": "S3 · College predictor results", "page": "student", "expand": "fill", "is_interactive": true},
+    "SeatStatus.dc.html": {"x": 2720, "y": 0, "w": 1280, "h": 1500, "title": "S4 · Seat status & cutoff explorer", "page": "student", "expand": "fill", "is_interactive": true},
+    "CollegeDetail.dc.html": {"x": 4080, "y": 0, "w": 1280, "h": 1350, "title": "S5b · College detail (Cutoffs tab)", "page": "student", "expand": "fill", "is_interactive": true},
+    "Shortlist.dc.html": {"x": 5440, "y": 0, "w": 1280, "h": 900, "title": "S6 · My shortlist", "page": "student", "expand": "fill", "is_interactive": true},
+    "Compare.dc.html": {"x": 0, "y": 1620, "w": 1280, "h": 1000, "title": "S6b · Compare", "page": "student", "expand": "fill", "is_interactive": true},
+    "Applications.dc.html": {"x": 1360, "y": 1620, "w": 1280, "h": 1100, "title": "S7 · Applications & deadlines", "page": "student", "expand": "fill", "is_interactive": true},
+    "Ebooks.dc.html": {"x": 2720, "y": 1620, "w": 1280, "h": 1000, "title": "S9 · Ebooks", "page": "student", "expand": "fill", "is_interactive": true},
+    "Videos.dc.html": {"x": 4080, "y": 1620, "w": 1280, "h": 1050, "title": "S10 · Video playlist player", "page": "student", "expand": "fill", "is_interactive": true},
+    "SeatStatusLocked.dc.html": {"x": 5440, "y": 1620, "w": 1280, "h": 950, "title": "Locked state · Seat status on Free plan", "page": "student", "expand": "fill", "is_interactive": true},
+
+    "AdminDashboard.dc.html": {"x": 0, "y": 0, "w": 1280, "h": 1250, "title": "A1 · Admin dashboard", "page": "admin", "expand": "fill", "is_interactive": true},
+    "StudentDetail.dc.html": {"x": 1360, "y": 0, "w": 1280, "h": 1250, "title": "A2 · Student detail + Assign plan", "page": "admin", "expand": "fill", "is_interactive": true},
+    "PlansAccess.dc.html": {"x": 2720, "y": 0, "w": 1280, "h": 1100, "title": "A4 · Plans & feature access", "page": "admin", "expand": "fill", "is_interactive": true},
+    "ImportPreview.dc.html": {"x": 4080, "y": 0, "w": 1280, "h": 1250, "title": "A10 · Cutoff import preview", "page": "admin", "expand": "fill", "is_interactive": true},
+    "AnnouncementEditor.dc.html": {"x": 5440, "y": 0, "w": 1280, "h": 1150, "title": "A12 · Announcement editor", "page": "admin", "expand": "fill", "is_interactive": true},
+
+    "StudentSidebar.dc.html": {"x": 0, "y": 0, "w": 240, "h": 980, "title": "Student sidebar", "page": "components"},
+    "AdminSidebar.dc.html": {"x": 320, "y": 0, "w": 240, "h": 980, "title": "Admin sidebar", "page": "components"},
+    "StudentTopbar.dc.html": {"x": 640, "y": 0, "w": 1040, "h": 64, "title": "Student top bar", "page": "components"}
+  },
+  "order": [
+    "Main.dc.html",
+    "StudentSidebar.dc.html", "StudentTopbar.dc.html", "AdminSidebar.dc.html",
+    "Landing.dc.html", "RankPredictor.dc.html", "CollegeWall.dc.html", "Signup.dc.html",
+    "CollegePredictor.dc.html", "SeatStatus.dc.html", "CollegeDetail.dc.html", "Shortlist.dc.html",
+    "Compare.dc.html", "Applications.dc.html", "Ebooks.dc.html", "Videos.dc.html", "SeatStatusLocked.dc.html",
+    "AdminDashboard.dc.html", "StudentDetail.dc.html", "PlansAccess.dc.html", "ImportPreview.dc.html", "AnnouncementEditor.dc.html"
+  ],
+  "notes": {
+    "t_public": {"x": 0, "y": -300, "text": "Public site", "kind": "title1", "maxW": 5360, "page": "public"},
+    "t_student": {"x": 0, "y": -300, "text": "Student dashboard", "kind": "title1", "maxW": 6720, "page": "student"},
+    "t_admin": {"x": 0, "y": -300, "text": "Admin panel", "kind": "title1", "maxW": 6720, "page": "admin"},
+    "t_comp": {"x": 0, "y": -300, "text": "Shared components", "kind": "title1", "maxW": 1680, "page": "components"}
+  },
+  "designSystems": []
+}

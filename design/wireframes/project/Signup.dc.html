@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign up</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>:root{--bg:#f6f6fb;--surface:#ffffff;--surface-2:#f0f0f8;--border:#e6e6f1;--border-strong:#d3d3e4;--fg:#14142b;--muted:#6a6a86;--subtle:#9a9ab3;--brand:#4f46e5;--brand-fg:#ffffff;--brand-soft:#eceafe;--accent:#f59e0b;--accent-soft:#fff4dc;--accent-fg:#9a5b00;--success:#12a56b;--success-soft:#dff6ec;--danger:#dc3c4a;--danger-soft:#fde7e9;--info:#0b86d6;--info-soft:#dff1fc;--ring:rgba(79,70,229,.35);--shadow-sm:0 1px 2px rgba(20,20,43,.05);--shadow-md:0 6px 20px -8px rgba(20,20,43,.18);--shadow-lg:0 24px 48px -20px rgba(20,20,43,.28);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}
+body{background:var(--bg)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--fg)}a:hover{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:12px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:var(--brand-fg);box-sizing:border-box;width:100%}
+.btn:hover{color:var(--brand-fg);background:var(--brand)}
+.btn.o{background:var(--surface);color:var(--fg);border-color:var(--border)}
+.btn.o:hover{background:var(--surface-2);color:var(--fg)}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.input{height:40px;border:1px solid var(--border);border-radius:12px;padding:0 12px;font:14px 'Geist',sans-serif;color:var(--fg);background:var(--surface);box-sizing:border-box;width:100%}
+.sub{font-size:13px;color:var(--muted);line-height:1.5}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 820px; background: var(--surface); color: var(--fg); font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;">
+  <aside style="flex: 1 1 420px; background: var(--brand); color: var(--brand-fg); padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 32px;">
+    <a href="Landing.dc.html" style="display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--brand-fg); text-decoration: none;"><span style="width: 28px; height: 28px; border-radius: 12px; background: var(--brand-fg); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">NC</span>NEET Companion</a>
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 420px;">
+      <span style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25;">Your rank prediction will be saved to your account.</span>
+      <span style="font-size: 14px; color: var(--brand-fg); opacity: .78; line-height: 1.5;">This banner changes with how the visitor arrived: from the rank predictor, the college predictor, or a plan's Request button.</span>
+    </div>
+    <span style="font-size: 13px; color: var(--brand-fg); opacity: .78;">Not affiliated with NTA, MCC or any state authority.</span>
+  </aside>
+  <main style="flex: 1 1 420px; padding: 40px 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: center;">
+    <form action="#" style="width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 6px; text-align: center;">
+        <h1 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">Create your account</h1>
+        <span class="sub">Free. No phone number needed.</span>
+      </div>
+      <a class="btn o" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--fg)" stroke-width="2"></circle><path d="M12 12h8" stroke="var(--fg)" stroke-width="2"></path></svg>Continue with Google</a>
+      <div style="display: flex; align-items: center; gap: 10px;"><span style="flex-grow: 1; height: 1px; background: var(--border);"></span><span class="sub" style="font-size: 12px;">OR</span><span style="flex-grow: 1; height: 1px; background: var(--border);"></span></div>
+      <label class="field">Full name<input class="input" placeholder="e.g. Aarav Sharma" autocomplete="name"></label>
+      <label class="field">Email<input class="input" type="email" placeholder="you@example.com" autocomplete="email"></label>
+      <label class="field">Password<input class="input" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+        <span style="display: flex; gap: 4px;" aria-hidden="true"><span style="flex: 1; height: 4px; border-radius: 99px; background: var(--brand);"></span><span style="flex: 1; height: 4px; border-radius: 99px; background: var(--brand);"></span><span style="flex: 1; height: 4px; border-radius: 99px; background: var(--border);"></span><span style="flex: 1; height: 4px; border-radius: 99px; background: var(--border);"></span></span>
+        <span class="sub" style="font-weight: 400;">Medium. Add a number or symbol.</span>
+      </label>
+      <label style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px;"><input type="checkbox" style="margin-top: 2px; accent-color: var(--brand);"> <span>I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a></span></label>
+      <label style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px;"><input type="checkbox" checked style="margin-top: 2px; accent-color: var(--brand);"> <span>Email me counselling updates for my states</span></label>
+      <a class="btn" href="Main.dc.html">Create account</a>
+      <div style="padding: 10px 12px; border-radius: 14px; border: 1px solid var(--danger-soft); background: var(--danger-soft); font-size: 13px; color: var(--danger);">Error example: An account with this email exists. <a href="#" style="color: var(--danger); font-weight: 600;">Log in instead?</a></div>
+      <span class="sub" style="text-align: center;">Already have an account? <a href="#">Log in</a></span>
+      <span class="sub" style="text-align: center; font-size: 12px;">Next: a 6-digit code is sent to the email, then the 3-step onboarding.</span>
+    </form>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

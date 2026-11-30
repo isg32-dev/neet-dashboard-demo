@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My shortlist</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>:root{--bg:#f6f6fb;--surface:#ffffff;--surface-2:#f0f0f8;--border:#e6e6f1;--border-strong:#d3d3e4;--fg:#14142b;--muted:#6a6a86;--subtle:#9a9ab3;--brand:#4f46e5;--brand-fg:#ffffff;--brand-soft:#eceafe;--accent:#f59e0b;--accent-soft:#fff4dc;--accent-fg:#9a5b00;--success:#12a56b;--success-soft:#dff6ec;--danger:#dc3c4a;--danger-soft:#fde7e9;--info:#0b86d6;--info-soft:#dff1fc;--ring:rgba(79,70,229,.35);--shadow-sm:0 1px 2px rgba(20,20,43,.05);--shadow-md:0 6px 20px -8px rgba(20,20,43,.18);--shadow-lg:0 24px 48px -20px rgba(20,20,43,.28);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}
+body{background:var(--bg)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--fg)}a:hover{color:var(--muted)}
+.card{border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:12px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:var(--brand-fg);box-sizing:border-box;white-space:nowrap}
+.btn:hover{color:var(--brand-fg);background:var(--brand)}
+.btn.o{background:var(--surface);color:var(--fg);border-color:var(--border)}
+.btn.sm{height:32px;padding:0 10px;font-size:13px}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid var(--border);color:var(--fg);background:var(--surface);white-space:nowrap}
+.good{background:var(--success-soft);color:var(--success);border-color:var(--success-soft)}
+.may{background:var(--accent-soft);color:var(--accent-fg);border-color:var(--accent-soft)}
+.tough{background:var(--surface-2);color:var(--fg);border-color:var(--border)}
+.sub{font-size:13px;color:var(--muted)}
+table.t{width:100%;border-collapse:collapse;font-size:14px;min-width:820px}
+table.t th{text-align:left;font-weight:500;color:var(--muted);height:40px;padding:0 10px;border-bottom:1px solid var(--border);background:var(--bg);white-space:nowrap}
+table.t td{padding:10px;border-bottom:1px solid var(--border);vertical-align:middle}
+.note{height:32px;border:1px solid var(--border);border-radius:12px;padding:0 8px;font:13px 'Geist',sans-serif;width:100%;box-sizing:border-box;color:var(--fg)}
+.grip{color:var(--subtle);cursor:grab}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bg); color: var(--fg); font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; min-height: 900px;">
+  <div style="flex: 1 1 240px; background: var(--bg); border-right: 1px solid var(--border);">
+    <dc-import name="StudentSidebar" active="shortlist" plan="companion" hint-size="100%,980px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <dc-import name="StudentTopbar" title="My shortlist" crumb="Colleges" plan-chip="Companion · till 31 Dec" hint-size="100%,64px"></dc-import>
+    <main style="box-sizing: border-box; width: 100%; max-width: 1120px; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+      <section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 18px; font-weight: 600;">5 colleges, in your order of preference</span>
+          <span class="sub">Drag rows to reorder. This order becomes your choice list later.</span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a class="btn o sm" href="CollegePredictor.dc.html">+ Add more</a>
+          <button class="btn o sm" type="button">Download PDF</button>
+          <a class="btn sm" href="Compare.dc.html">Compare selected (2)</a>
+        </div>
+      </section>
+
+      <section class="card" style="overflow: hidden;">
+        <div style="overflow-x: auto;">
+        <table class="t">
+          <thead><tr><th style="width: 28px;"><span style="position: absolute; left: -9999px;">Select</span></th><th style="width: 24px;"></th><th>#</th><th>College</th><th>Chance</th><th>Last closing</th><th>Fee / yr</th><th style="width: 220px;">My note</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><input type="checkbox" checked aria-label="Select KGMU" style="accent-color: var(--brand);"></td><td class="grip" aria-hidden="true">⋮⋮</td><td>1</td><td><a href="CollegeDetail.dc.html" style="font-weight: 600; text-decoration: none;">KGMU Lucknow</a><div class="sub">Lucknow, UP · Govt</div></td><td><span class="badge may">May get</span></td><td>10,950 · R2</td><td>[₹ fee]</td><td><input class="note" value="Top choice. Check hostel" aria-label="Note for KGMU"></td><td><button class="btn o sm" type="button" aria-label="Remove KGMU">Remove</button></td></tr>
+            <tr style="background: var(--bg); box-shadow: inset 0 0 0 2px var(--brand);"><td><input type="checkbox" checked aria-label="Select LLRM" style="accent-color: var(--brand);"></td><td class="grip" aria-hidden="true">⋮⋮</td><td>2</td><td><a href="CollegeDetail.dc.html" style="font-weight: 600; text-decoration: none;">LLRM Meerut</a><div class="sub">Meerut, UP · Govt · <em>being dragged</em></div></td><td><span class="badge good">Good</span></td><td>16,120 · R2</td><td>[₹ fee]</td><td><input class="note" placeholder="Add a note" aria-label="Note for LLRM"></td><td><button class="btn o sm" type="button" aria-label="Remove LLRM">Remove</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select GSVM" style="accent-color: var(--brand);"></td><td class="grip" aria-hidden="true">⋮⋮</td><td>3</td><td><a href="CollegeDetail.dc.html" style="font-weight: 600; text-decoration: none;">GSVM Kanpur</a><div class="sub">Kanpur, UP · Govt</div></td><td><span class="badge good">Good</span></td><td>14,300 · R1</td><td>[₹ fee]</td><td><input class="note" value="Ask about bond" aria-label="Note for GSVM"></td><td><button class="btn o sm" type="button" aria-label="Remove GSVM">Remove</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select IMS-BHU" style="accent-color: var(--brand);"></td><td class="grip" aria-hidden="true">⋮⋮</td><td>4</td><td><a href="CollegeDetail.dc.html" style="font-weight: 600; text-decoration: none;">IMS-BHU Varanasi</a><div class="sub">Varanasi, UP · Central Univ</div></td><td><span class="badge good">Good</span></td><td>11,250 · R1</td><td>[₹ fee]</td><td><input class="note" placeholder="Add a note" aria-label="Note for IMS-BHU"></td><td><button class="btn o sm" type="button" aria-label="Remove IMS-BHU">Remove</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select AIIMS Gorakhpur" style="accent-color: var(--brand);"></td><td class="grip" aria-hidden="true">⋮⋮</td><td>5</td><td><a href="CollegeDetail.dc.html" style="font-weight: 600; text-decoration: none;">AIIMS Gorakhpur</a><div class="sub">Gorakhpur, UP · AIIMS</div></td><td><span class="badge tough">Tough</span></td><td>6,200 · R3</td><td>[₹ fee]</td><td><input class="note" placeholder="Add a note" aria-label="Note for AIIMS Gorakhpur"></td><td><button class="btn o sm" type="button" aria-label="Remove AIIMS Gorakhpur">Remove</button></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-wrap: wrap; gap: 16px;">
+        <div class="card" style="flex: 1 1 300px; padding: 16px; display: flex; gap: 12px; align-items: center;">
+          <span style="padding: 6px 10px; border-radius: 12px; background: var(--brand); color: var(--brand-fg); font-size: 13px;">Removed GSVM Kanpur</span>
+          <a href="#" style="font-size: 13px; font-weight: 600;">Undo</a>
+          <span class="sub">Toast shown after Remove (4 s)</span>
+        </div>
+        <div class="card" style="flex: 1 1 300px; padding: 16px; display: flex; flex-direction: column; gap: 6px; border-style: dashed;">
+          <span style="font-size: 14px; font-weight: 600;">Empty state</span>
+          <span class="sub">“Your shortlist is empty. Shortlist colleges from the predictor or seat status.” [Open predictor]</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

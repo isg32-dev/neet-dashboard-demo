@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ebooks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>:root{--bg:#f6f6fb;--surface:#ffffff;--surface-2:#f0f0f8;--border:#e6e6f1;--border-strong:#d3d3e4;--fg:#14142b;--muted:#6a6a86;--subtle:#9a9ab3;--brand:#4f46e5;--brand-fg:#ffffff;--brand-soft:#eceafe;--accent:#f59e0b;--accent-soft:#fff4dc;--accent-fg:#9a5b00;--success:#12a56b;--success-soft:#dff6ec;--danger:#dc3c4a;--danger-soft:#fde7e9;--info:#0b86d6;--info-soft:#dff1fc;--ring:rgba(79,70,229,.35);--shadow-sm:0 1px 2px rgba(20,20,43,.05);--shadow-md:0 6px 20px -8px rgba(20,20,43,.18);--shadow-lg:0 24px 48px -20px rgba(20,20,43,.28);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a17;--surface:#12122a;--surface-2:#1a1a38;--border:#25254a;--border-strong:#35356a;--fg:#f1f1fb;--muted:#a3a3c2;--subtle:#75759a;--brand:#8b83ff;--brand-fg:#0a0a17;--brand-soft:#23214f;--accent:#fbbf24;--accent-soft:#3a2f10;--accent-fg:#fbbf24;--success:#34d399;--success-soft:#0f3326;--danger:#fb7185;--danger-soft:#3d1620;--info:#38bdf8;--info-soft:#0f2f45;--ring:rgba(139,131,255,.45);--shadow-md:0 6px 20px -8px rgba(0,0,0,.6);--shadow-lg:0 24px 48px -20px rgba(0,0,0,.8);color-scheme:dark}
+body{background:var(--bg)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--fg)}a:hover{color:var(--muted)}
+.card{border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:12px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:var(--brand-fg);box-sizing:border-box;white-space:nowrap}
+.btn:hover{color:var(--brand-fg);background:var(--brand)}
+.btn.o{background:var(--surface);color:var(--fg);border-color:var(--border)}
+.btn.sm{height:32px;padding:0 10px;font-size:13px}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid var(--border);color:var(--fg);background:var(--surface);white-space:nowrap}
+.sub{font-size:13px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px dashed var(--border-strong);border-radius:12px;font:500 13px 'Geist',sans-serif;background:var(--surface);color:var(--fg);cursor:pointer}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bg); color: var(--fg); font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; min-height: 1000px;">
+  <div style="flex: 1 1 240px; background: var(--bg); border-right: 1px solid var(--border);">
+    <dc-import name="StudentSidebar" active="ebooks" plan="companion" hint-size="100%,980px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <dc-import name="StudentTopbar" title="Ebooks" crumb="Learn" plan-chip="Companion · till 31 Dec" hint-size="100%,64px"></dc-import>
+    <main style="box-sizing: border-box; width: 100%; max-width: 1120px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+      <section class="card" style="padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; background: var(--brand); color: var(--brand-fg); border-color: var(--brand);">
+        <div style="width: 84px; height: 108px; border-radius: 14px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--brand-fg); opacity: .8;">Cover</div>
+        <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 12px; color: var(--brand-fg); opacity: .8; font-weight: 500;">Pinned</span>
+          <span style="font-size: 20px; font-weight: 600;">NEET Almanac 2027</span>
+          <span style="font-size: 14px; color: var(--brand-fg); opacity: .8;">Cutoffs, eligibility, reservation and fees for every counselling we cover, in one book.</span>
+        </div>
+        <div style="display: flex; gap: 8px;"><a class="btn sm" href="#" style="background: var(--brand-fg); color: var(--brand); border-color: var(--brand-fg);">Read now</a><a class="btn sm" href="#" style="background: transparent; color: var(--brand-fg); border-color: rgba(255,255,255,.45);">Download PDF</a></div>
+      </section>
+
+      <section style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <label style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); flex: 0 1 260px; font-size: 13px; color: var(--muted);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14ZM21 21l-4.3-4.3"></path></svg>
+          <input placeholder="Search ebooks" aria-label="Search ebooks" style="border: 0; outline: none; font: inherit; min-width: 0; flex-grow: 1; background: transparent;">
+        </label>
+        <button class="chip" type="button">+ State</button>
+        <button class="chip" type="button">+ Topic</button>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 10px;">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600;">Continue reading</h2>
+        <a href="#" class="card" style="padding: 12px; display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--fg); max-width: 420px;">
+          <span style="width: 40px; height: 52px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);"></span>
+          <span style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1;"><span style="font-size: 14px; font-weight: 500;">UP counselling guide 2027</span><span style="height: 4px; border-radius: 99px; background: var(--surface-2);"><span style="display: block; width: 23%; height: 4px; background: var(--brand); border-radius: 99px;"></span></span><span class="sub">Page 14 of 62</span></span>
+        </a>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 10px;">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600;">All ebooks</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px;">
+          <sc-for list="{{books}}" as="b" hint-placeholder-count="8">
+            <a href="#" class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--fg);">
+              <span style="position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border);">
+                <sc-if value="{{b.isNew}}" hint-placeholder-val="{{false}}"><span class="badge" style="position: absolute; top: 8px; left: 8px; background: var(--brand); color: var(--brand-fg); border-color: var(--brand);">Updated</span></sc-if>
+              </span>
+              <span style="font-size: 14px; font-weight: 600; line-height: 1.3;">{{b.title}}</span>
+              <span style="display: flex; gap: 4px; flex-wrap: wrap;"><span class="badge">{{b.tag}}</span><span class="badge">{{b.topic}}</span></span>
+              <span class="sub">{{b.meta}}</span>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+      <p class="sub" style="margin: 0;">On Free and Predictor plans, every card except the free samples shows a lock. Opening a locked one shows the cover and description with “Included in Companion”, never the file.</p>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const books = [
+      { title: 'UP NEET UG counselling guide', tag: 'Uttar Pradesh', topic: 'Counselling process', meta: '62 pages · Updated 10 Jul', isNew: true },
+      { title: 'Maharashtra quotas and reservation', tag: 'Maharashtra', topic: 'Reservation', meta: '38 pages · Updated 2 Jul', isNew: false },
+      { title: 'Karnataka KEA fee structure', tag: 'Karnataka', topic: 'Fees', meta: '24 pages', isNew: false },
+      { title: 'Tamil Nadu eligibility explained', tag: 'Tamil Nadu', topic: 'Eligibility', meta: '30 pages', isNew: false },
+      { title: 'Rajasthan counselling step by step', tag: 'Rajasthan', topic: 'Counselling process', meta: '41 pages · Updated 12 Jul', isNew: true },
+      { title: 'MCC AIQ: Deemed and Central seats', tag: 'MCC AIQ', topic: 'Counselling process', meta: '55 pages', isNew: false },
+      { title: 'Documents checklist for counselling', tag: 'All India', topic: 'Documents', meta: '12 pages', isNew: false },
+      { title: 'BDS colleges guide', tag: 'All India', topic: 'College guides', meta: '48 pages', isNew: false }
+    ];
+    return { books };
+  }
+}
+</script>
+</body>
+</html>
