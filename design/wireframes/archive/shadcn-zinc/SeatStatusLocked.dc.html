@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seat status locked on Free plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#18181b}a:hover{color:#52525b}
+.card{border:1px solid #e4e4e7;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:6px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid #18181b;background:#18181b;color:#fafafa;box-sizing:border-box;white-space:nowrap}
+.btn:hover{color:#fafafa;background:#27272a}
+.btn.o{background:#fff;color:#18181b;border-color:#e4e4e7}
+.btn.o:hover{background:#f4f4f5;color:#18181b}
+.sub{font-size:13px;color:#71717a}
+.stat{padding:16px;display:flex;flex-direction:column;gap:4px}
+.stat b{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: #fafafa; color: #09090b; font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; min-height: 950px;">
+  <div style="flex: 1 1 240px; background: #fafafa; border-right: 1px solid #e4e4e7;">
+    <dc-import name="StudentSidebar" active="seat" plan="free" hint-size="100%,980px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <dc-import name="StudentTopbar" title="Seat status" crumb="Dashboard" plan-chip="Free plan" hint-size="100%,64px"></dc-import>
+    <main style="box-sizing: border-box; width: 100%; max-width: 1120px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+      <span class="sub">Teaser: the real totals strip shows even on Free.</span>
+      <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+        <div class="card stat"><span class="sub">Colleges</span><b>[TOTAL]</b></div>
+        <div class="card stat"><span class="sub">Total seats</span><b>[SEATS]</b></div>
+        <div class="card stat"><span class="sub">Govt seats</span><b>[GOVT]</b></div>
+        <div class="card stat"><span class="sub">Private seats</span><b>[PVT]</b></div>
+      </section>
+
+      <section style="position: relative;">
+        <div aria-hidden="true" style="display: flex; flex-direction: column; gap: 8px; filter: blur(3px); opacity: .55; pointer-events: none;">
+          <div class="card" style="height: 44px;"></div>
+          <div class="card" style="height: 44px;"></div>
+          <div class="card" style="height: 44px;"></div>
+          <div class="card" style="height: 44px;"></div>
+          <div class="card" style="height: 44px;"></div>
+          <div class="card" style="height: 44px;"></div>
+        </div>
+        <div class="card" style="position: absolute; top: 24px; left: 50%; transform: translateX(-50%); width: min(460px, 92%); padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.12);">
+          <span style="width: 40px; height: 40px; border-radius: 10px; background: #f4f4f5; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>
+          <h2 style="margin: 0; font-size: 18px; font-weight: 600;">Seat status is part of the Predictor plan</h2>
+          <div class="li"><span aria-hidden="true">✓</span><span>Seats and colleges for every state</span></div>
+          <div class="li"><span aria-hidden="true">✓</span><span>Closing ranks by round, quota and category for 3 years</span></div>
+          <div class="li"><span aria-hidden="true">✓</span><span>Shortlist straight from the cutoff table</span></div>
+          <span class="sub">Included in <strong style="color: #09090b;">Predictor</strong> and <strong style="color: #09090b;">Companion</strong>.</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a class="btn" href="#">Request upgrade</a>
+            <a class="btn o" href="#">See plans</a>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top: 200px; display: flex; flex-wrap: wrap; gap: 16px;">
+        <div class="card" style="flex: 1 1 300px; padding: 16px; display: flex; flex-direction: column; gap: 8px; border-style: dashed;">
+          <span style="font-size: 14px; font-weight: 600;">Locked action popover</span>
+          <div style="align-self: flex-start; padding: 10px 12px; border-radius: 8px; border: 1px solid #e4e4e7; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.08); font-size: 13px; display: flex; gap: 10px; align-items: center;">Shortlisting is part of the Predictor plan <a href="#" style="font-weight: 600;">See plans</a></div>
+          <span class="sub">Shown when a Free user clicks ☆ anywhere.</span>
+        </div>
+        <div class="card" style="flex: 1 1 300px; padding: 16px; display: flex; flex-direction: column; gap: 8px; border-style: dashed;">
+          <span style="font-size: 14px; font-weight: 600;">After “Request upgrade”</span>
+          <span style="font-size: 14px;">Request sent on 12 Aug. Our team will contact you. <a href="#">Cancel request</a></span>
+          <span class="sub">The request shows up in the admin dashboard's upgrade-requests queue.</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":950}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

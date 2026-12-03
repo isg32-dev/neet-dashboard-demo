@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin student detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#18181b}a:hover{color:#52525b}
+.card{border:1px solid #e4e4e7;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:6px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid #18181b;background:#18181b;color:#fafafa;box-sizing:border-box;white-space:nowrap}
+.btn:hover{color:#fafafa;background:#27272a}
+.btn.o{background:#fff;color:#18181b;border-color:#e4e4e7}
+.btn.o:hover{background:#f4f4f5;color:#18181b}
+.btn.d{background:#fff;color:#b91c1c;border-color:#fecaca}
+.btn.sm{height:30px;padding:0 10px;font-size:13px}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid #e4e4e7;color:#18181b;background:#fff;white-space:nowrap}
+.sub{font-size:13px;color:#71717a}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;font-size:14px}
+.kv span.k{display:block;font-size:12px;color:#71717a}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.input{height:36px;border:1px solid #e4e4e7;border-radius:6px;padding:0 10px;font:14px 'Geist',sans-serif;color:#09090b;background:#fff;box-sizing:border-box;width:100%}
+h2.ct{margin:0;font-size:15px;font-weight:600}
+.ro{font-size:11px;font-weight:500;color:#52525b;background:#f4f4f5;border-radius:4px;padding:2px 6px}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: #fafafa; color: #09090b; font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; min-height: 1250px;">
+  <div style="flex: 1 1 240px; background: #fafafa; border-right: 1px solid #e4e4e7;">
+    <dc-import name="AdminSidebar" active="students" hint-size="100%,980px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <header style="min-height: 56px; padding: 10px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-bottom: 1px solid #e4e4e7; background: #fff;">
+      <span class="sub">Admin</span><span class="sub">/</span><a href="#" class="sub">Students</a><span class="sub">/</span><span style="font-size: 14px; font-weight: 600; flex-grow: 1;">Aarav Sharma</span>
+    </header>
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-start; flex-grow: 1;">
+      <main style="box-sizing: border-box; flex: 999 1 520px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+        <section class="card" style="padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+          <span style="width: 48px; height: 48px; border-radius: 99px; background: #e4e4e7; display: flex; align-items: center; justify-content: center; font-weight: 600;">AS</span>
+          <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 18px; font-weight: 600;">Aarav Sharma</span>
+            <span class="sub">aarav@example.com · Google sign-in · Joined 2 Jun · Active 1 h ago</span>
+            <span style="display: flex; gap: 6px;"><span class="badge">Free</span><span class="badge" style="background: #fef3c7; color: #92400e; border-color: #fde68a;">Upgrade requested</span></span>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a class="btn o sm" href="Main.dc.html">View as this student</a>
+            <button class="btn d sm" type="button">Block</button>
+          </div>
+        </section>
+
+        <section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;"><h2 class="ct">Plan</h2><span style="display: flex; gap: 6px;"><button class="btn sm" type="button">Assign plan</button><button class="btn o sm" type="button">Extend</button><button class="btn o sm" type="button">Revoke</button></span></div>
+          <div class="kv"><div><span class="k">Current</span>Free</div><div><span class="k">Expiry</span>—</div></div>
+          <div style="border-top: 1px solid #f4f4f5; padding-top: 10px; display: flex; flex-direction: column; gap: 6px;">
+            <span class="sub" style="font-weight: 500;">Plan history</span>
+            <span style="font-size: 13px;">2 Jun · Free plan on sign-up · system</span>
+          </div>
+        </section>
+
+        <section style="display: flex; flex-wrap: wrap; gap: 16px;">
+          <article class="card" style="flex: 1 1 280px; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; justify-content: space-between;"><h2 class="ct">Profile</h2><span class="ro">Read-only</span></div>
+            <div class="kv">
+              <div><span class="k">NEET score</span>612</div><div><span class="k">Rank</span>~9,800 (estimated)</div>
+              <div><span class="k">Category</span>OBC-NCL</div><div><span class="k">PwD</span>No</div>
+              <div><span class="k">Domicile</span>Uttar Pradesh</div><div><span class="k">Course</span>MBBS + BDS</div>
+              <div><span class="k">Preferred states</span>AIQ, UP, Maharashtra</div><div><span class="k">Email alerts</span>Instant</div>
+            </div>
+          </article>
+          <article class="card" style="flex: 1 1 280px; padding: 20px; display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; justify-content: space-between;"><h2 class="ct">Predictions</h2><span class="ro">Read-only</span></div>
+            <div style="font-size: 14px; padding: 8px 0; border-bottom: 1px solid #f4f4f5;">14 Jun · Rank · score 612 → 8,900–10,700</div>
+            <div style="font-size: 14px; padding: 8px 0; border-bottom: 1px solid #f4f4f5;">14 Jun · College · AIQ MBBS OBC → 24 / 31 / 58</div>
+            <div style="font-size: 14px; padding: 8px 0;">15 Jun · College · UP MBBS OBC → 11 / 9 / 40</div>
+          </article>
+        </section>
+
+        <section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; justify-content: space-between;"><h2 class="ct">Shortlist (5)</h2><span class="ro">Read-only</span></div>
+          <span style="font-size: 14px;">1 KGMU Lucknow, “Top choice. Check hostel” · 2 LLRM Meerut · 3 GSVM Kanpur, “Ask about bond” · 4 IMS-BHU · 5 AIIMS Gorakhpur</span>
+        </section>
+
+        <section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px;">
+          <h2 class="ct">Requests &amp; messages</h2>
+          <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 14px;"><span>Upgrade to Companion · “Paid by UPI, ref attached” · Today</span><button class="btn o sm" type="button">Mark handled</button></div>
+        </section>
+      </main>
+
+      <aside class="card" aria-label="Assign plan drawer" style="flex: 1 1 340px; margin: 24px 24px 24px 0; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.10); border-color: #18181b;">
+        <div style="display: flex; justify-content: space-between; align-items: center;"><h2 style="margin: 0; font-size: 17px; font-weight: 600;">Assign plan</h2><button type="button" aria-label="Close" style="border: 0; background: none; font-size: 18px; cursor: pointer;">×</button></div>
+        <span class="sub">Drawer opened from “Assign”. Changes apply immediately.</span>
+        <label class="field">Plan<select class="input"><option>Companion</option><option>Predictor</option><option>Free</option></select></label>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <label class="field" style="flex: 1 1 130px;">Start date<input class="input" value="16 Jul 2027"></label>
+          <label class="field" style="flex: 1 1 130px;">Expiry<input class="input" value="31 Dec 2027"></label>
+        </div>
+        <span class="sub">Default expiry comes from the plan (Plans &amp; access).</span>
+        <label class="field">Note<textarea class="input" style="height: 80px; padding: 8px 10px; resize: vertical;">Paid ₹[amount] via UPI, ref [UTR]</textarea></label>
+        <label style="display: flex; gap: 8px; align-items: center; font-size: 14px;"><input type="checkbox" checked style="accent-color: #18181b;"> Send “Plan activated” email</label>
+        <label style="display: flex; gap: 8px; align-items: center; font-size: 14px;"><input type="checkbox" checked style="accent-color: #18181b;"> Mark the upgrade request handled</label>
+        <div style="display: flex; gap: 8px; margin-top: 4px;"><button class="btn" type="button" style="flex-grow: 1;">Assign Companion</button><button class="btn o" type="button">Cancel</button></div>
+      </aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1250}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

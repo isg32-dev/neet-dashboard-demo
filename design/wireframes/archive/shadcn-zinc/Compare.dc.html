@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compare colleges</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#18181b}a:hover{color:#52525b}
+.card{border:1px solid #e4e4e7;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:6px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid #18181b;background:#18181b;color:#fafafa;box-sizing:border-box;white-space:nowrap}
+.btn.o{background:#fff;color:#18181b;border-color:#e4e4e7}
+.btn.sm{height:32px;padding:0 10px;font-size:13px}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid #e4e4e7;color:#18181b;background:#fff;white-space:nowrap}
+.good{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.may{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.sub{font-size:13px;color:#71717a}
+table.c{width:100%;border-collapse:collapse;font-size:14px;min-width:820px;table-layout:fixed}
+table.c th,table.c td{padding:12px 14px;border-bottom:1px solid #f4f4f5;text-align:left;vertical-align:top}
+table.c th[scope=row]{font-weight:500;color:#71717a;width:180px;background:#fafafa}
+tr.diff td{background:#fffbeb}
+.x{border:0;background:none;cursor:pointer;color:#71717a;font-size:16px;line-height:1}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: #fafafa; color: #09090b; font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; min-height: 1000px;">
+  <div style="flex: 1 1 240px; background: #fafafa; border-right: 1px solid #e4e4e7;">
+    <dc-import name="StudentSidebar" active="compare" plan="companion" hint-size="100%,980px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <dc-import name="StudentTopbar" title="Compare colleges" crumb="Colleges" plan-chip="Companion · till 31 Dec" hint-size="100%,64px"></dc-import>
+    <main style="box-sizing: border-box; width: 100%; max-width: 1120px; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+      <section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+        <span style="font-size: 18px; font-weight: 600;">3 of 4 colleges</span>
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 14px;"><input type="checkbox" checked style="width: 16px; height: 16px; accent-color: #18181b;"> Highlight differences</label>
+          <button class="btn o sm" type="button">Copy share link</button>
+        </div>
+      </section>
+
+      <section class="card" style="overflow: hidden;">
+        <div style="overflow-x: auto;">
+        <table class="c">
+          <thead>
+            <tr>
+              <th scope="row" style="vertical-align: bottom;">Showing your category: OBC-NCL · MCC AIQ</th>
+              <td style="background: #fff;"><div style="display: flex; justify-content: space-between; gap: 8px;"><a href="CollegeDetail.dc.html" style="font-weight: 600; text-decoration: none;">KGMU Lucknow</a><button class="x" type="button" aria-label="Remove KGMU">×</button></div><span class="sub">Lucknow, UP</span></td>
+              <td style="background: #fff;"><div style="display: flex; justify-content: space-between; gap: 8px;"><a href="CollegeDetail.dc.html" style="font-weight: 600; text-decoration: none;">LLRM Meerut</a><button class="x" type="button" aria-label="Remove LLRM">×</button></div><span class="sub">Meerut, UP</span></td>
+              <td style="background: #fff;"><div style="display: flex; justify-content: space-between; gap: 8px;"><a href="CollegeDetail.dc.html" style="font-weight: 600; text-decoration: none;">IMS-BHU Varanasi</a><button class="x" type="button" aria-label="Remove IMS-BHU">×</button></div><span class="sub">Varanasi, UP</span></td>
+              <td style="background: #fff;"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Add a college<input placeholder="Search…" style="height: 32px; border: 1px dashed #d4d4d8; border-radius: 6px; padding: 0 8px; font: 13px 'Geist', sans-serif;"></label></td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="diff"><th scope="row">Your chance</th><td><span class="badge may">May get</span></td><td><span class="badge good">Good</span></td><td><span class="badge good">Good</span></td><td></td></tr>
+            <tr class="diff"><th scope="row">Type</th><td>Govt (State Univ)</td><td>Govt</td><td>Central University</td><td></td></tr>
+            <tr><th scope="row">MBBS seats</th><td>[n]</td><td>[n]</td><td>[n]</td><td></td></tr>
+            <tr class="diff"><th scope="row">Closing rank 2026</th><td>10,950 (R2)</td><td>16,120 (R2)</td><td>11,250 (R1)</td><td></td></tr>
+            <tr><th scope="row">Closing rank 2025</th><td>10,600 (R2)</td><td>15,700 (R2)</td><td>10,900 (R1)</td><td></td></tr>
+            <tr><th scope="row">Closing rank 2024</th><td>11,300 (R2)</td><td>17,480 (R2)</td><td>11,780 (R1)</td><td></td></tr>
+            <tr class="diff"><th scope="row">Tuition / year</th><td>[₹ fee]</td><td>[₹ fee]</td><td>[₹ fee]</td><td></td></tr>
+            <tr><th scope="row">Hostel / year</th><td>[₹ fee]</td><td>[₹ fee]</td><td>[₹ fee]</td><td></td></tr>
+            <tr class="diff"><th scope="row">Service bond</th><td>[terms]</td><td>[terms]</td><td>None</td><td></td></tr>
+            <tr><th scope="row">Hospital beds</th><td>[n]</td><td>[n]</td><td>[n]</td><td></td></tr>
+            <tr><th scope="row">NIRF rank</th><td>[n]</td><td>—</td><td>[n]</td><td></td></tr>
+            <tr><th scope="row"></th><td><button class="btn o sm" type="button">★ Shortlisted</button></td><td><button class="btn o sm" type="button">★ Shortlisted</button></td><td><button class="btn o sm" type="button">☆ Shortlist</button></td><td></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+      <p class="sub" style="margin: 0;">Rows highlighted in yellow differ across the colleges. Up to 4 colleges; adding a 5th asks you to remove one.</p>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 @AGENTS.md
+@HANDOVER.md
 
 # NEET Companion
 
@@ -24,6 +25,9 @@ adapter, Neon Auth (Google + email). Same setup as `../hemm`; check there first 
   `bg-surface-2`, `border-border-strong`, `text-subtle`, `success`/`warn`/`danger`/`info` (+`-soft`, `warn-fg`).
   Muted text is `text-muted-foreground` (shadcn's `muted` is a background). No raw hex in components.
   Chance badges: good = success-soft/success, may = warn-soft/warn-fg, tough = surface-2/fg.
+- **Shared UI** lives in `components/shared/` (chance badge, stat card, empty state, page header, locked
+  teaser, data table); see them all at `/dev/ui` in dev. Admin lists: one `"use client"` columns file per
+  list using `useAppTable` from `components/shared/data-table/table-hook.ts` (TanStack Table **v9**).
 - **Access:** only `lib/access` decides what a plan unlocks (`getAccess(userId).can/limit`). Check before
   querying, so locked data never reaches the browser. Feature keys: `lib/access/features.ts`.
 - **Auth:** `proxy.ts` is an optimistic gate only. Every page and Server Action calls `requireUser()` /
@@ -49,6 +53,7 @@ npm run dev            # needs .env.development.local (Neon dev branch) + Neon A
 npm run build
 npm run lint
 npm run typecheck
+npm test               # vitest: lib/import + lib/predictor (no database needed)
 npm run db:migrate     # dev branch; PRISMA_TARGET=production npm run db:deploy for prod
 npm run db:seed        # plans + feature defaults, states, 6 counsellings, predictor settings
 npm run admin:promote -- you@example.com [--super]
@@ -58,3 +63,4 @@ npm run admin:promote -- you@example.com [--super]
 
 GitHub remote, Neon project (Singapore, Neon Auth on, real Google OAuth app), Vercel project (`sin1`),
 first migration, Cloudinary, Resend, YouTube API key. Every screen is a placeholder.
+Build plan with milestone status: `design/06-build-plan.md`.

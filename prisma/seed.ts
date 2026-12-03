@@ -8,6 +8,7 @@ import { PrismaNeon } from "@prisma/adapter-neon";
 
 import { PrismaClient } from "../generated/prisma/client";
 import { DEFAULT_GRANTS, FEATURES, type PlanSlug } from "../lib/access/features";
+import { defaultYearWeights } from "../lib/predictor/defaults";
 import { DISCLAIMER } from "../lib/site";
 
 const url = process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL;
@@ -115,12 +116,11 @@ async function main() {
       });
   }
 
-  const thisYear = new Date().getFullYear();
   await db.predictorSettings.upsert({
     where: { id: 1 },
     create: {
       id: 1,
-      yearWeights: { [thisYear]: 0.5, [thisYear - 1]: 0.3, [thisYear - 2]: 0.2 },
+      yearWeights: defaultYearWeights(),
       disclaimer: DISCLAIMER,
     },
     update: {},

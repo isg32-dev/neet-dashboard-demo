@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>College predictor results</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#18181b}a:hover{color:#52525b}
+.card{border:1px solid #e4e4e7;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:6px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid #18181b;background:#18181b;color:#fafafa;box-sizing:border-box;white-space:nowrap}
+.btn:hover{color:#fafafa;background:#27272a}
+.btn.o{background:#fff;color:#18181b;border-color:#e4e4e7}
+.btn.o:hover{background:#f4f4f5;color:#18181b}
+.btn.sm{height:32px;padding:0 10px;font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid #e4e4e7;color:#18181b;background:#fff;white-space:nowrap}
+.good{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.may{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.tough{background:#f4f4f5;color:#3f3f46;border-color:#e4e4e7}
+.sub{font-size:13px;color:#71717a}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;flex:1 1 150px}
+.input{height:36px;border:1px solid #e4e4e7;border-radius:6px;padding:0 10px;font:14px 'Geist',sans-serif;color:#09090b;background:#fff;box-sizing:border-box;width:100%}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:#f4f4f5;border-radius:8px;flex-wrap:wrap}
+.tab{height:32px;padding:0 12px;border-radius:6px;border:0;background:transparent;font:500 13px 'Geist',sans-serif;color:#52525b;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tab.on{background:#fff;color:#09090b;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px dashed #d4d4d8;border-radius:6px;font:500 13px 'Geist',sans-serif;background:#fff;color:#18181b;cursor:pointer}
+table.t{width:100%;border-collapse:collapse;font-size:14px;min-width:860px}
+table.t th{text-align:left;font-weight:500;color:#71717a;height:40px;padding:0 12px;border-bottom:1px solid #e4e4e7;white-space:nowrap;background:#fafafa}
+table.t td{padding:12px;border-bottom:1px solid #f4f4f5;vertical-align:top}
+.ico{width:32px;height:32px;border:1px solid #e4e4e7;border-radius:6px;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#18181b}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: #fafafa; color: #09090b; font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; min-height: 1450px;">
+  <div style="flex: 1 1 240px; background: #fafafa; border-right: 1px solid #e4e4e7;">
+    <dc-import name="StudentSidebar" active="predictors" plan="companion" hint-size="100%,980px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <dc-import name="StudentTopbar" title="College predictor" crumb="Predictors" plan-chip="Companion · till 31 Dec" hint-size="100%,64px"></dc-import>
+    <main style="box-sizing: border-box; width: 100%; max-width: 1120px; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+
+      <section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 600;">Your details</h2>
+            <span class="sub">Filled in from your profile. Change anything and predict again.</span>
+          </div>
+          <a class="btn o sm" href="#">Collapse</a>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
+          <label class="field">All India Rank<input class="input" value="9,800"></label>
+          <label class="field">Course<select class="input"><option>MBBS</option><option>BDS</option></select></label>
+          <label class="field" style="flex-basis: 200px;">Counselling<select class="input"><option>MCC All India Quota</option><option>Uttar Pradesh</option><option>Maharashtra</option><option>Karnataka</option><option>Rajasthan</option><option>Tamil Nadu</option></select></label>
+          <label class="field">Category<select class="input"><option>OBC-NCL</option></select></label>
+          <label class="field" style="flex-basis: 100px;">PwD<select class="input"><option>No</option><option>Yes</option></select></label>
+          <label class="field">Domicile<select class="input"><option>Uttar Pradesh</option></select></label>
+          <button class="btn" type="button">Predict</button>
+        </div>
+        <span class="sub">Includes: 15% AIQ in govt colleges, Deemed, Central universities (DU, BHU, AMU, Jamia), ESIC, AIIMS and JIPMER.</span>
+      </section>
+
+      <section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 18px; font-weight: 600;">113 colleges for rank 9,800</span>
+          <span class="sub">OBC-NCL · MCC AIQ · MBBS · based on 2024–2026 closing ranks</span>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Chance group">
+          <button class="tab on" type="button" role="tab" aria-selected="true">Good <span class="badge good">24</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false">May get <span class="badge may">31</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false">Tough <span class="badge tough">58</span></button>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <label style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border: 1px solid #e4e4e7; border-radius: 6px; background: #fff; flex: 0 1 240px; font-size: 13px; color: #71717a;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14ZM21 21l-4.3-4.3"></path></svg>
+          <input placeholder="Filter by college name" aria-label="Filter by college name" style="border: 0; outline: none; font: inherit; min-width: 0; flex-grow: 1; background: transparent;">
+        </label>
+        <button class="chip" type="button">+ State <span class="badge" style="height: 20px;">UP, Delhi</span></button>
+        <button class="chip" type="button">+ College type</button>
+        <button class="chip" type="button">+ Seat type</button>
+        <button class="chip" type="button">+ Max fee</button>
+        <a href="#" style="font-size: 13px; padding: 0 6px;">Clear all</a>
+        <span style="flex-grow: 1;"></span>
+        <label class="sub" style="display: flex; align-items: center; gap: 6px;">Sort
+          <select class="input" style="height: 32px; width: auto; font-size: 13px;"><option>Best chance</option><option>Closing rank</option><option>Fee: low to high</option><option>Name</option></select>
+        </label>
+        <button class="btn o sm" type="button">Download PDF</button>
+      </section>
+
+      <section class="card" style="overflow: hidden;">
+        <div style="overflow-x: auto;">
+        <table class="t">
+          <thead><tr><th>College</th><th>Chance</th><th>Closing rank · OBC-NCL</th><th>Fee / year</th><th>Seats</th><th style="text-align: right;">Actions</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="CollegeDetail.dc.html" style="font-weight: 600; text-decoration: none;">GMC Kanpur (GSVM)</a><div class="sub">Kanpur, Uttar Pradesh · <span class="badge" style="height: 18px;">Govt</span></div></td>
+              <td><span class="badge good">Good</span><div class="sub" style="margin-top: 4px;">2026 R1 closed at 14,300</div></td>
+              <td><div style="font-size: 13px;">2026 · 14,300 (R1)</div><div class="sub">2025 · 13,850 · 2024 · 15,020</div></td>
+              <td>₹ 36,000</td><td>19</td>
+              <td style="text-align: right; white-space: nowrap;"><button class="ico" type="button" aria-label="Shortlist" style="background: #18181b; color: #fafafa; border-color: #18181b;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg></button> <button class="btn o sm" type="button">+ Compare</button></td>
+            </tr>
+            <tr style="background: #fafafa;">
+              <td><a href="CollegeDetail.dc.html" style="font-weight: 600; text-decoration: none;">LLRM Medical College, Meerut</a><div class="sub">Meerut, Uttar Pradesh · <span class="badge" style="height: 18px;">Govt</span></div></td>
+              <td><span class="badge good">Good</span><div class="sub" style="margin-top: 4px;">2026 R2 closed at 16,120</div></td>
+              <td><div style="font-size: 13px;">2026 · 16,120 (R2)</div><div class="sub">2025 · 15,700 · 2024 · 17,480</div></td>
+              <td>₹ 36,000</td><td>15</td>
+              <td style="text-align: right; white-space: nowrap;"><button class="ico" type="button" aria-label="Shortlist"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg></button> <button class="btn sm" type="button">✓ In compare</button></td>
+            </tr>
+            <tr style="background: #fafafa;">
+              <td colspan="6" style="padding: 0 12px 16px;">
+                <div style="border: 1px solid #e4e4e7; border-radius: 8px; background: #fff; overflow-x: auto;">
+                  <table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px;">
+                    <thead><tr style="color: #71717a; text-align: left;"><th style="font-weight: 500; padding: 8px 12px; border-bottom: 1px solid #e4e4e7;">Year</th><th style="font-weight: 500; padding: 8px 12px; border-bottom: 1px solid #e4e4e7;">Round 1</th><th style="font-weight: 500; padding: 8px 12px; border-bottom: 1px solid #e4e4e7;">Round 2</th><th style="font-weight: 500; padding: 8px 12px; border-bottom: 1px solid #e4e4e7;">Round 3</th><th style="font-weight: 500; padding: 8px 12px; border-bottom: 1px solid #e4e4e7;">Stray</th></tr></thead>
+                    <tbody>
+                      <tr><td style="padding: 8px 12px;">2026</td><td style="padding: 8px 12px;">12,940</td><td style="padding: 8px 12px; font-weight: 600;">16,120</td><td style="padding: 8px 12px;">17,005</td><td style="padding: 8px 12px;">19,330</td></tr>
+                      <tr><td style="padding: 8px 12px;">2025</td><td style="padding: 8px 12px;">12,410</td><td style="padding: 8px 12px;">15,700</td><td style="padding: 8px 12px;">16,600</td><td style="padding: 8px 12px;">18,900</td></tr>
+                      <tr><td style="padding: 8px 12px;">2024</td><td style="padding: 8px 12px;">13,770</td><td style="padding: 8px 12px;">17,480</td><td style="padding: 8px 12px;">—</td><td style="padding: 8px 12px;">20,115</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <span class="sub" style="display: block; margin-top: 8px;">Expanded row: closing rank by round for your category, last 3 years.</span>
+              </td>
+            </tr>
+            <tr>
+              <td><a href="CollegeDetail.dc.html" style="font-weight: 600; text-decoration: none;">Banaras Hindu University (IMS-BHU)</a><div class="sub">Varanasi, Uttar Pradesh · <span class="badge" style="height: 18px;">Central Univ</span></div></td>
+              <td><span class="badge good">Good</span><div class="sub" style="margin-top: 4px;">2026 R1 closed at 11,250</div></td>
+              <td><div style="font-size: 13px;">2026 · 11,250 (R1)</div><div class="sub">2025 · 10,900 · 2024 · 11,780</div></td>
+              <td>₹ 15,000</td><td>12</td>
+              <td style="text-align: right; white-space: nowrap;"><button class="ico" type="button" aria-label="Shortlist"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg></button> <button class="btn o sm" type="button">+ Compare</button></td>
+            </tr>
+            <tr>
+              <td><a href="CollegeDetail.dc.html" style="font-weight: 600; text-decoration: none;">ESIC Medical College, Faridabad</a><div class="sub">Faridabad, Haryana · <span class="badge" style="height: 18px;">ESIC</span></div></td>
+              <td><span class="badge good">Good</span><div class="sub" style="margin-top: 4px;">2026 R2 closed at 13,480</div></td>
+              <td><div style="font-size: 13px;">2026 · 13,480 (R2)</div><div class="sub">2025 · 12,990 · 2024 · 14,210</div></td>
+              <td>₹ 24,000</td><td>8</td>
+              <td style="text-align: right; white-space: nowrap;"><button class="ico" type="button" aria-label="Shortlist"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg></button> <button class="btn o sm" type="button">+ Compare</button></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; flex-wrap: wrap; gap: 8px;">
+          <span class="sub">Showing 1–4 of 24 · 12 colleges have no past data for your category</span>
+          <div style="display: flex; gap: 6px;"><button class="btn o sm" type="button">Previous</button><button class="btn o sm" type="button">Next</button></div>
+        </div>
+      </section>
+
+      <section style="border: 1px dashed #d4d4d8; border-radius: 12px; padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #fff;">
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 14px; font-weight: 600;">Free plan view of this page</span>
+          <span class="sub">Shows the top 5 per group for MCC AIQ only, then this row:</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 8px; background: #f4f4f5;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+          <span style="font-size: 14px;"><strong>19 more</strong> colleges match your rank</span>
+          <a class="btn sm" href="SeatStatusLocked.dc.html">Upgrade</a>
+        </div>
+      </section>
+
+      <p class="sub" style="margin: 0;">Predictions are estimates based on official past cutoffs from MCC and state counselling. This year's cutoffs may differ.</p>
+
+      <section class="card" style="position: sticky; bottom: 16px; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.08);" aria-label="Compare tray">
+        <span style="font-size: 13px; font-weight: 600; padding-right: 4px;">Compare (2/4)</span>
+        <span class="badge" style="height: 28px;">LLRM Meerut <button type="button" aria-label="Remove LLRM Meerut" style="border: 0; background: none; cursor: pointer; padding: 0 0 0 2px; font-size: 14px;">×</button></span>
+        <span class="badge" style="height: 28px;">KGMU Lucknow <button type="button" aria-label="Remove KGMU Lucknow" style="border: 0; background: none; cursor: pointer; padding: 0 0 0 2px; font-size: 14px;">×</button></span>
+        <span style="flex-grow: 1;"></span>
+        <a class="btn sm" href="Compare.dc.html">Compare now</a>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1450}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

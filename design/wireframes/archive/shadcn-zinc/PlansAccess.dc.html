@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plans and feature access</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#18181b}a:hover{color:#52525b}
+.card{border:1px solid #e4e4e7;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:6px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid #18181b;background:#18181b;color:#fafafa;box-sizing:border-box;white-space:nowrap}
+.btn:hover{color:#fafafa;background:#27272a}
+.btn.o{background:#fff;color:#18181b;border-color:#e4e4e7}
+.btn.sm{height:30px;padding:0 10px;font-size:13px}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid #e4e4e7;color:#18181b;background:#fff;white-space:nowrap}
+.sub{font-size:13px;color:#71717a}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-weight:500;color:#71717a;height:40px;padding:0 14px;border-bottom:1px solid #e4e4e7;background:#fafafa;white-space:nowrap}
+table.t td{padding:10px 14px;border-bottom:1px solid #f4f4f5;vertical-align:middle}
+.sel{height:30px;border:1px solid #e4e4e7;border-radius:6px;padding:0 6px;font:13px 'Geist',sans-serif;background:#fff;color:#09090b}
+.cb{width:18px;height:18px;accent-color:#18181b}
+h2.ct{margin:0;font-size:15px;font-weight:600}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: #fafafa; color: #09090b; font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; min-height: 1100px;">
+  <div style="flex: 1 1 240px; background: #fafafa; border-right: 1px solid #e4e4e7;">
+    <dc-import name="AdminSidebar" active="plans" hint-size="100%,980px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <header style="min-height: 56px; padding: 10px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-bottom: 1px solid #e4e4e7; background: #fff;">
+      <span class="sub">Admin</span><span class="sub">/</span><span style="font-size: 14px; font-weight: 600; flex-grow: 1;">Plans &amp; access</span>
+      <a class="btn o sm" href="#">Bulk assign</a>
+      <span class="badge">Super admin can edit · Admin can view</span>
+    </header>
+    <main style="box-sizing: border-box; width: 100%; max-width: 1120px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+      <section class="card" style="overflow: hidden;">
+        <div style="padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px;"><h2 class="ct">Plans</h2><button class="btn o sm" type="button">+ New plan</button></div>
+        <div style="overflow-x: auto;">
+        <table class="t" style="min-width: 720px;">
+          <thead><tr><th>Plan</th><th>Display price</th><th>Default validity</th><th>On pricing page</th><th>Students</th><th></th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight: 600;">Free</td><td>₹0</td><td>Forever</td><td>Yes</td><td>[n]</td><td style="text-align: right;"><button class="btn o sm" type="button">Edit</button></td></tr>
+            <tr><td style="font-weight: 600;">Predictor</td><td>[PRICE]</td><td>Until 31 Dec 2027</td><td>Yes</td><td>[n]</td><td style="text-align: right;"><button class="btn o sm" type="button">Edit</button></td></tr>
+            <tr><td style="font-weight: 600;">Companion</td><td>[PRICE]</td><td>Until 31 Dec 2027</td><td>Yes</td><td>[n]</td><td style="text-align: right;"><button class="btn o sm" type="button">Edit</button></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section class="card" style="overflow: hidden;">
+        <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 2px;"><h2 class="ct">Feature access</h2><span class="sub">Tick what each plan unlocks. Limits use dropdowns. The pricing page comparison is built from this table.</span></div>
+        <div style="overflow-x: auto;">
+        <table class="t" style="min-width: 720px;">
+          <thead><tr><th>Feature</th><th style="text-align: center;">Free</th><th style="text-align: center;">Predictor</th><th style="text-align: center;">Companion</th></tr></thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+              <tr>
+                <td><div style="font-weight: 500;">{{r.name}}</div><div class="sub">{{r.hint}}</div></td>
+                <sc-for list="{{r.cells}}" as="c" hint-placeholder-count="3">
+                  <td style="text-align: center;">
+                    <sc-if value="{{c.isSel}}" hint-placeholder-val="{{false}}"><select class="sel" aria-label="{{c.label}}"><option>{{c.val}}</option></select></sc-if>
+                    <sc-if value="{{c.isBox}}" hint-placeholder-val="{{true}}"><input type="checkbox" class="cb" checked="{{c.on}}" aria-label="{{c.label}}"></sc-if>
+                  </td>
+                </sc-for>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+        <div class="card" style="flex: 2 1 420px; padding: 16px; display: flex; flex-direction: column; gap: 10px; border-color: #18181b; box-shadow: 0 12px 32px rgba(0,0,0,.08);">
+          <span style="font-size: 15px; font-weight: 600;">Confirm changes</span>
+          <span style="font-size: 14px;">Free loses: <strong>Ebook samples</strong> · Predictor gains: <strong>Webinars</strong></span>
+          <span class="sub">Applies straight away to [n] students on these plans.</span>
+          <div style="display: flex; gap: 8px;"><button class="btn sm" type="button">Save changes</button><button class="btn o sm" type="button">Cancel</button></div>
+        </div>
+        <div class="card" style="flex: 1 1 280px; padding: 16px; display: flex; flex-direction: column; gap: 6px; border-style: dashed;">
+          <span style="font-size: 14px; font-weight: 600;">Shown when a super admin clicks Save</span>
+          <span class="sub">Every change is written to the audit log.</span>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const plans = ['Free', 'Predictor', 'Companion'];
+    const box = (name, on) => on.map((v, i) => ({ isBox: true, isSel: false, on: v, label: name + ' for ' + plans[i] }));
+    const sel = (name, vals) => vals.map((v, i) => ({ isBox: false, isSel: true, val: v, label: name + ' for ' + plans[i] }));
+    const rows = [
+      { name: 'Rank predictor', hint: 'Saved to history when logged in', cells: box('Rank predictor', [true, true, true]) },
+      { name: 'College predictor: results', hint: 'How many results per chance group', cells: sel('Results', ['Top 5', 'All', 'All']) },
+      { name: 'College predictor: counsellings', hint: '', cells: sel('Counsellings', ['AIQ only', 'AIQ + states', 'AIQ + states']) },
+      { name: 'Seat status & cutoff explorer', hint: '', cells: box('Seat status', [false, true, true]) },
+      { name: 'Shortlist & compare', hint: '', cells: box('Shortlist', [false, true, true]) },
+      { name: 'College pages: cutoffs & seats tabs', hint: 'Free sees last year AIQ R1 only', cells: sel('College pages', ['Basic', 'Full', 'Full']) },
+      { name: 'Announcements & applications', hint: 'In-app', cells: box('Announcements', [true, true, true]) },
+      { name: 'Email alerts & reminders', hint: '', cells: box('Email alerts', [false, false, true]) },
+      { name: 'Ebooks', hint: 'Items flagged as free samples always show', cells: sel('Ebooks', ['Samples', 'Samples', 'All']) },
+      { name: 'Videos', hint: 'Items flagged free always show', cells: sel('Videos', ['Free only', 'Free only', 'All']) },
+      { name: 'Webinars', hint: '', cells: box('Webinars', [false, false, true]) },
+      { name: 'PDF downloads (predictions, shortlist)', hint: '', cells: box('PDF downloads', [false, false, true]) }
+    ];
+    return { rows };
+  }
+}
+</script>
+</body>
+</html>

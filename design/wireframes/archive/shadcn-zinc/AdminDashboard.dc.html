@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#18181b}a:hover{color:#52525b}
+.card{border:1px solid #e4e4e7;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:6px;font:500 14px 'Geist',sans-serif;text-decoration:none;cursor:pointer;border:1px solid #18181b;background:#18181b;color:#fafafa;box-sizing:border-box;white-space:nowrap}
+.btn:hover{color:#fafafa;background:#27272a}
+.btn.o{background:#fff;color:#18181b;border-color:#e4e4e7}
+.btn.o:hover{background:#f4f4f5;color:#18181b}
+.btn.sm{height:30px;padding:0 10px;font-size:13px}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid #e4e4e7;color:#18181b;background:#fff;white-space:nowrap}
+.ok{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.miss{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.sub{font-size:13px;color:#71717a}
+.stat{padding:16px;display:flex;flex-direction:column;gap:4px}
+.stat b{font-size:26px;font-weight:700;letter-spacing:-.02em}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-weight:500;color:#71717a;height:38px;padding:0 12px;border-bottom:1px solid #e4e4e7;background:#fafafa;white-space:nowrap}
+table.t td{padding:10px 12px;border-bottom:1px solid #f4f4f5;vertical-align:middle}
+h2.ct{margin:0;font-size:15px;font-weight:600}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: #fafafa; color: #09090b; font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; min-height: 1250px;">
+  <div style="flex: 1 1 240px; background: #fafafa; border-right: 1px solid #e4e4e7;">
+    <dc-import name="AdminSidebar" active="dashboard" hint-size="100%,980px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <header style="min-height: 56px; padding: 10px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-bottom: 1px solid #e4e4e7; background: #fff;">
+      <span class="sub">Admin</span><span class="sub">/</span><span style="font-size: 14px; font-weight: 600; flex-grow: 1;">Dashboard</span>
+      <a class="btn o sm" href="Main.dc.html">View as student</a>
+    </header>
+    <main style="box-sizing: border-box; width: 100%; max-width: 1180px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+      <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+        <div class="card stat"><span class="sub">Total students</span><b>[n]</b></div>
+        <div class="card stat"><span class="sub">New this week</span><b>[n]</b></div>
+        <div class="card stat"><span class="sub">Paid (P / C)</span><b>[n] / [n]</b></div>
+        <div class="card stat"><span class="sub">Expiring in 7 days</span><b>[n]</b></div>
+        <div class="card stat" style="border-color: #18181b;"><span class="sub">Upgrade requests</span><b>3</b></div>
+        <div class="card stat"><span class="sub">Unread messages</span><b>2</b></div>
+      </section>
+
+      <section class="card" style="overflow: hidden;">
+        <div style="padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;"><h2 class="ct">Upgrade requests</h2><span class="sub">Assign opens a drawer: plan, start, expiry, note, ✓ send activation email</span></div>
+        <div style="overflow-x: auto;">
+        <table class="t" style="min-width: 760px;">
+          <thead><tr><th>Student</th><th>Requested</th><th>Contact via</th><th>Message</th><th>Date</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><a href="StudentDetail.dc.html" style="font-weight: 500;">Aarav Sharma</a><div class="sub">aarav@example.com</div></td><td><span class="badge">Companion</span></td><td>Phone</td><td class="sub">Paid by UPI, ref attached</td><td class="sub">Today</td><td style="text-align: right; white-space: nowrap;"><a class="btn sm" href="StudentDetail.dc.html">Assign</a> <button class="btn o sm" type="button">Dismiss</button></td></tr>
+            <tr><td><a href="StudentDetail.dc.html" style="font-weight: 500;">Meera Iyer</a><div class="sub">meera@example.com</div></td><td><span class="badge">Predictor</span></td><td>Email</td><td class="sub">—</td><td class="sub">Yesterday</td><td style="text-align: right; white-space: nowrap;"><a class="btn sm" href="StudentDetail.dc.html">Assign</a> <button class="btn o sm" type="button">Dismiss</button></td></tr>
+            <tr><td><a href="StudentDetail.dc.html" style="font-weight: 500;">Kabir Singh</a><div class="sub">kabir@example.com</div></td><td><span class="badge">Companion</span></td><td>Email</td><td class="sub">School batch, 40 students</td><td class="sub">2 days ago</td><td style="text-align: right; white-space: nowrap;"><a class="btn sm" href="StudentDetail.dc.html">Assign</a> <button class="btn o sm" type="button">Dismiss</button></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-wrap: wrap; gap: 16px;">
+        <article class="card" style="flex: 3 1 520px; overflow: hidden;">
+          <div style="padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;"><h2 class="ct">Data health · MBBS cutoffs</h2><span class="sub">Click a cell to open that data</span></div>
+          <div style="overflow-x: auto;">
+          <table class="t" style="min-width: 520px;">
+            <thead><tr><th>Counselling</th><th>2024</th><th>2025</th><th>2026</th><th>Last updated</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight: 500;">MCC AIQ</td><td><a href="ImportPreview.dc.html" class="badge ok" style="text-decoration: none;">✓ 5 rounds</a></td><td><a href="ImportPreview.dc.html" class="badge ok" style="text-decoration: none;">✓ 5 rounds</a></td><td><a href="ImportPreview.dc.html" class="badge miss" style="text-decoration: none;">R3 missing</a></td><td class="sub">2 days ago</td></tr>
+              <tr><td style="font-weight: 500;">Uttar Pradesh</td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td class="sub">1 week ago</td></tr>
+              <tr><td style="font-weight: 500;">Maharashtra</td><td><span class="badge ok">✓</span></td><td><span class="badge miss">No data</span></td><td><span class="badge ok">✓</span></td><td class="sub">3 weeks ago</td></tr>
+              <tr><td style="font-weight: 500;">Karnataka</td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td class="sub">5 days ago</td></tr>
+              <tr><td style="font-weight: 500;">Rajasthan</td><td><span class="badge miss">No data</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td class="sub">1 month ago</td></tr>
+              <tr><td style="font-weight: 500;">Tamil Nadu</td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td><span class="badge ok">✓</span></td><td class="sub">2 weeks ago</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </article>
+        <article class="card" style="flex: 2 1 320px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+          <h2 class="ct">Needs attention</h2>
+          <a href="#" style="display: flex; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid #f4f4f5; text-decoration: none; color: #09090b; font-size: 14px;"><span>2 applications past end date still “Open”</span><span class="sub">Fix</span></a>
+          <a href="#" style="display: flex; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid #f4f4f5; text-decoration: none; color: #09090b; font-size: 14px;"><span>2 YouTube videos unavailable</span><span class="sub">Review</span></a>
+          <a href="#" style="display: flex; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid #f4f4f5; text-decoration: none; color: #09090b; font-size: 14px;"><span>Webinar ended, recording not added</span><span class="sub">Add</span></a>
+          <a href="#" style="display: flex; justify-content: space-between; gap: 8px; padding: 10px 0; text-decoration: none; color: #09090b; font-size: 14px;"><span>4 drafts older than 7 days</span><span class="sub">Open</span></a>
+        </article>
+      </section>
+
+      <section style="display: flex; flex-wrap: wrap; gap: 16px;">
+        <article class="card" style="flex: 3 1 520px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;"><h2 class="ct">Usage · last 30 days</h2><span class="sub">Predictions run per day</span></div>
+          <div style="display: flex; align-items: flex-end; gap: 4px; height: 120px; border-bottom: 1px solid #e4e4e7;" role="img" aria-label="Bar chart placeholder of daily predictions">
+            <sc-for list="{{bars}}" as="b" hint-placeholder-count="30"><span style="flex: 1; height: {{b}}%; background: #18181b; border-radius: 2px 2px 0 0; opacity: .85;"></span></sc-for>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; font-size: 13px;">
+            <span><span class="sub">Most viewed college</span><br>[College]</span>
+            <span><span class="sub">Top announcement</span><br>[Title] · [n] clicks</span>
+            <span><span class="sub">Ebook opens</span><br>[n]</span>
+            <span><span class="sub">Video plays</span><br>[n]</span>
+          </div>
+        </article>
+        <article class="card" style="flex: 2 1 320px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+          <h2 class="ct">Contact messages</h2>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-bottom: 1px solid #f4f4f5;"><span style="font-size: 14px; font-weight: 500;">Parent asking about NRI quota</span><span class="sub">From /contact · 3 h ago</span><span style="display: flex; gap: 6px;"><button class="btn o sm" type="button">Reply by email</button><button class="btn o sm" type="button">Mark handled</button></span></div>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 0;"><span style="font-size: 14px; font-weight: 500;">Can't open ebook on iPhone</span><span class="sub">From /contact · Yesterday</span></div>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1250}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const bars = [20,24,22,30,28,35,40,38,42,45,50,48,55,60,58,62,70,68,72,80,76,85,90,88,92,95,84,78,82,88];
+    return { bars };
+  }
+}
+</script>
+</body>
+</html>
