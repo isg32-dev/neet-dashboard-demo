@@ -1,6 +1,7 @@
 import { PrismaNeon } from "@prisma/adapter-neon";
 
 import { PrismaClient } from "@/generated/prisma/client";
+import { isMock, MOCK_PLACEHOLDERS } from "@/lib/mode";
 
 /**
  * Prisma over Neon's serverless driver, using the pooled connection string
@@ -8,7 +9,7 @@ import { PrismaClient } from "@/generated/prisma/client";
  * One client per server process: reused across hot reloads in development.
  */
 function create() {
-  const connectionString = process.env.DATABASE_URL;
+  const connectionString = isMock ? MOCK_PLACEHOLDERS.databaseUrl : process.env.DATABASE_URL;
   if (!connectionString) throw new Error("DATABASE_URL is not set (see .env.example).");
   return new PrismaClient({ adapter: new PrismaNeon({ connectionString }) });
 }

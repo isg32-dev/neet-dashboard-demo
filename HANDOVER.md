@@ -40,6 +40,10 @@ Three surfaces in one Next app: public site, student dashboard `/app`, admin `/a
   all **uncommitted**. `MOCKDATA.md` lists every mock and what replaces it; design/06 "M2½ notes" lists the
   checks run. Lint, `tsc`, `npm test` (64), `build:mock` and the real-mode build (65 routes) pass. Real
   mode still has no data: `lib/data/*` throws until wired to Prisma (M3+).
+- **Vercel (2026-12-13):** the user deployed and the default `npm run build` failed (no Neon Auth env).
+  `vercel.json` now builds `build:mock` (region `sin1`); `APP_MODE` is baked in at build time, so the
+  deploy needs no env vars. Switch `buildCommand` to `npm run build` at M3. Mock state is per serverless
+  instance, so edits on the deployed demo may not stick across requests.
 - **Not provisioned:** Neon project, Neon Auth, Google OAuth app, Vercel project, Cloudinary, Resend,
   YouTube API key. No migration has been created or run.
 - **Last thing the user asked:** "create mock login and complete the whole ui website … keep it tracked in

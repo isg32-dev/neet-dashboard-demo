@@ -6,8 +6,13 @@ any mock.** Status: `mocked` · `wired` · `removed`.
 
 ## How mock mode works
 
-- `npm run dev:mock` (also `build:mock`, `start:mock`) sets `APP_MODE=mock` plus dummy Neon env values.
-  `npm run dev` without the flag runs the real Neon Auth + Prisma paths (needs `.env*`).
+- `npm run dev:mock` (also `build:mock`, `start:mock`) sets `APP_MODE=mock`. No other env is needed:
+  `next.config.ts` inlines `APP_MODE` at build time, and in mock mode `lib/auth/server.ts` / `lib/db.ts`
+  load with `MOCK_PLACEHOLDERS` (`lib/mode.ts`). `npm run dev` without the flag runs the real Neon Auth +
+  Prisma paths (needs `.env*`).
+- **Vercel:** `vercel.json` sets `buildCommand: npm run build:mock` and region `sin1`, so a deploy is the
+  demo with no env vars. When the real backend is wired (M3), change `buildCommand` back to
+  `npm run build` and add the Neon env vars in the Vercel project.
 - The switch is `lib/mode.ts` (`isMock`). It is read only on the server.
 - **All mock data lives in `lib/mock/*`** (every file starts with `// MOCK — see MOCKDATA.md`). Pages,
   components and Server Actions never import `lib/mock`; they call `lib/data/*`, whose signatures are

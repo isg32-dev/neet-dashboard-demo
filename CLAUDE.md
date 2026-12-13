@@ -54,7 +54,7 @@ adapter, Neon Auth (Google + email). Same setup as `../hemm`; check there first 
 ```bash
 npm run dev            # needs .env.development.local (Neon dev branch) + Neon Auth vars
 npm run dev:mock       # whole site on in-memory demo data + mock login, no env needed (MOCKDATA.md)
-npm run build:mock && npm run start:mock   # same, production build
+npm run build:mock && npm run start:mock   # same, production build (vercel.json deploys this)
 npm run build
 npm run lint
 npm run typecheck
