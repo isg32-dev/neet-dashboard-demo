@@ -46,6 +46,8 @@ adapter, Neon Auth (Google + email). Same setup as `../hemm`; check there first 
   any mock. Every `lib/data` function starts with `await live()`, so its callers render inside `<Suspense>`.
 - No invented stats or college data: real data comes only from admin imports of official PDFs. Use
   `[PLACEHOLDER]` text in UI copy where a real number is pending.
+- **Every commit is authored as `isg32-dev <sapanworkacc10@gmail.com>`** (set in this repo's local git
+  config; check `git config user.email` before committing, and pass `--author` if it differs).
 - Commit/push only when asked. Never print connection strings or keys. `.env*` is git-ignored except
   `.env.example`.
 

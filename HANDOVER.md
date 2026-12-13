@@ -34,7 +34,8 @@ Three surfaces in one Next app: public site, student dashboard `/app`, admin `/a
 
 - **Git:** local repo, branch `main`, two commits: `435ae2c` (plan, design, scaffold) and the M1 + M2
   commit after it (import pipeline, shared UI, this handover, design/06).
-  No GitHub remote. The repo's local git author is set to match hemm's commits.
+  No GitHub remote. Every commit is authored as `isg32-dev <sapanworkacc10@gmail.com>` (repo-local git config, rule in
+  CLAUDE.md; set 2026-12-13, earlier commits used the previous author).
 - **App (updated 2026-12-12):** every public, student and admin screen is built and works in **mock
   mode** (`npm run dev:mock`, mock login with personas, in-memory data, fixed clock 20 Jul 2027). It is
   all **uncommitted**. `MOCKDATA.md` lists every mock and what replaces it; design/06 "M2½ notes" lists the
