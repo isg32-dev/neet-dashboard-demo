@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 
-import { AuthForm } from "@/components/auth/auth-form";
+import { AuthEntry } from "@/components/auth/auth-entry";
 
 export const metadata: Metadata = { title: "Sign up" };
 
 export default function Page() {
-  return (
-    <Suspense>
-      <AuthForm mode="signup" />
-    </Suspense>
-  );
+  return <AuthEntry mode="signup" />;
 }

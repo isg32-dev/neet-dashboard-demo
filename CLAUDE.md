@@ -41,6 +41,9 @@ adapter, Neon Auth (Google + email). Same setup as `../hemm`; check there first 
 - **Predictor maths** is in `lib/predictor/` (pure functions). Thresholds and year weights come from
   `PredictorSettings`, never hard-coded.
 - **Formatting:** `lib/format.ts`: Indian digit grouping, dates in IST (`12 Aug 2027, 5:00 PM`).
+- **Mock mode:** pages, components and actions read and write only through `lib/data/*`; never import
+  `lib/mock` (allowed importers are listed in `MOCKDATA.md`). Update `MOCKDATA.md` in the same change as
+  any mock. Every `lib/data` function starts with `await live()`, so its callers render inside `<Suspense>`.
 - No invented stats or college data: real data comes only from admin imports of official PDFs. Use
   `[PLACEHOLDER]` text in UI copy where a real number is pending.
 - Commit/push only when asked. Never print connection strings or keys. `.env*` is git-ignored except
@@ -50,6 +53,8 @@ adapter, Neon Auth (Google + email). Same setup as `../hemm`; check there first 
 
 ```bash
 npm run dev            # needs .env.development.local (Neon dev branch) + Neon Auth vars
+npm run dev:mock       # whole site on in-memory demo data + mock login, no env needed (MOCKDATA.md)
+npm run build:mock && npm run start:mock   # same, production build
 npm run build
 npm run lint
 npm run typecheck
@@ -62,5 +67,6 @@ npm run admin:promote -- you@example.com [--super]
 ## Not set up yet
 
 GitHub remote, Neon project (Singapore, Neon Auth on, real Google OAuth app), Vercel project (`sin1`),
-first migration, Cloudinary, Resend, YouTube API key. Every screen is a placeholder.
+first migration, Cloudinary, Resend, YouTube API key. Every screen is built, but only on mock data:
+in real mode every `lib/data/*` call throws until it is wired to Prisma.
 Build plan with milestone status: `design/06-build-plan.md`.

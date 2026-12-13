@@ -17,3 +17,8 @@ export const formatDateTime = (d: Date) =>
 
 export const formatDate = (d: Date) =>
   new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" }).format(d);
+
+/** YYYY-MM-DD of a moment in IST, for <input type="date"> values. */
+export function isoDateIst(d: Date): string {
+  return new Date(d.getTime() + 5.5 * 3600000).toISOString().slice(0, 10);
+}

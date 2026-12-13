@@ -35,13 +35,16 @@ Three surfaces in one Next app: public site, student dashboard `/app`, admin `/a
 - **Git:** local repo, branch `main`, two commits: `435ae2c` (plan, design, scaffold) and the M1 + M2
   commit after it (import pipeline, shared UI, this handover, design/06).
   No GitHub remote. The repo's local git author is set to match hemm's commits.
-- **App:** Next.js 16.4.6 scaffold. Lint, `tsc` and `next build` pass (53 routes). **Every screen is a
-  placeholder** naming its spec id. Working: theme (light/dark), sign-in/sign-up forms (need Neon Auth to
-  actually work), `proxy.ts` gates, `lib/access`, `lib/predictor` maths, Prisma schema + seed.
+- **App (updated 2026-12-12):** every public, student and admin screen is built and works in **mock
+  mode** (`npm run dev:mock`, mock login with personas, in-memory data, fixed clock 20 Jul 2027). It is
+  all **uncommitted**. `MOCKDATA.md` lists every mock and what replaces it; design/06 "M2½ notes" lists the
+  checks run. Lint, `tsc`, `npm test` (64), `build:mock` and the real-mode build (65 routes) pass. Real
+  mode still has no data: `lib/data/*` throws until wired to Prisma (M3+).
 - **Not provisioned:** Neon project, Neon Auth, Google OAuth app, Vercel project, Cloudinary, Resend,
   YouTube API key. No migration has been created or run.
-- **Last thing the user said:** asked whether to create the Neon project + GitHub repo next → **"Not yet"**.
-  Don't start either without a fresh go-ahead.
+- **Last thing the user asked:** "create mock login and complete the whole ui website … keep it tracked in
+  mockdata markdown". Done; not committed. Earlier answer on Neon + GitHub was **"Not yet"**: still don't
+  start either without a fresh go-ahead.
 
 ## 4. Decisions made in this session (beyond plan §11)
 
@@ -115,7 +118,8 @@ Other options the user may pick instead:
   ```bash
   NEON_AUTH_BASE_URL=https://example.invalid/auth NEON_AUTH_COOKIE_SECRET=dummy-build-secret-dummy-build-secret-00 DATABASE_URL=postgresql://u:p@example.invalid/db npm run build
   ```
-  Same prefix with `npx next dev -p 3100` to view public pages. Never put dummies in
+  To just look at the site, use `npm run dev:mock` (mock mode; real mode has no data until M3, every
+  `lib/data` call throws). Never put dummies in
   `.env.development.local`: `neon link` writes `.env.local`, and a dummy dev file would override it.
 - `[neon-auth] Cookie validation error … during prerendering` lines in build output are expected noise.
 - Cache Components is on (scaffold default). Session reads, `usePathname`, `useSearchParams` and params

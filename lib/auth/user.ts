@@ -4,7 +4,9 @@ import { redirect } from "next/navigation";
 
 import type { Role } from "@/generated/prisma/client";
 import { auth } from "@/lib/auth/server";
+import { getMockSessionUser } from "@/lib/data/session";
 import { db } from "@/lib/db";
+import { isMock } from "@/lib/mode";
 
 export type CurrentUser = { id: string; email: string; name: string | null; role: Role };
 
@@ -14,6 +16,7 @@ export type CurrentUser = { id: string; email: string; name: string | null; role
  * Reads the request, so with Cache Components any caller must sit inside <Suspense>.
  */
 export async function getCurrentUser(): Promise<CurrentUser | null> {
+  if (isMock) return getMockSessionUser();
   const { data: session } = await auth.getSession();
   const authUser = session?.user;
   const email = authUser?.email?.toLowerCase();

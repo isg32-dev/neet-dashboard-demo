@@ -10,6 +10,7 @@ Status: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked
 |---|---|---|---|---|---|
 | M1 | **Data pipeline without a database:** Excel templates, parsing and validation for cutoff, seat-matrix and marks-rank files. A builder that turns cutoff rows into `ClosingRankSummary` rows. Unit tests for `lib/predictor` and `lib/import`. | A7–A10, 04 §5–6 | `npm test` passes. The validator reproduces every rule in A10 (errors, warnings, unmatched). Tests follow the spec text. | — | ✅ |
 | M2 | **Shared UI pieces:** chance badge, locked teaser, page header, empty state, data table (TanStack), stat card. | 04 §1–3, wireframes | Used by at least one placeholder page. They match the canvas in light and dark mode. | — | ✅ |
+| M2½ | **Mock-mode UI (user request):** every public, student and admin screen built on in-memory mock data behind `APP_MODE=mock`, with a mock login. Tracked in `MOCKDATA.md`. | all P, S, A | `npm run dev:mock` shows a working site; `build:mock` and the real-mode build both pass. | — | ✅ |
 | M3 | **Provisioning:** GitHub remote, Neon project (Singapore, Neon Auth on), env files, first migration, seed, working sign-in, promote a super admin, Vercel `sin1`. | design/05 | A real sign-in reaches `/app`. A super admin reaches `/admin`. | User go-ahead plus HANDOVER §5 answers (which Neon account, domain, Google OAuth) | ⛔ |
 | M4 | **Admin reference data:** counsellings with their rounds, seat types and categories (A6), and the college master with codes, fees and aliases (A5). Audit log on every write. | A5, A6 | Admins can create and edit both. Each edit shows in History. | M3 | ⬜ |
 | M5 | **Imports end to end:** upload, preview, match/create colleges, publish, rollback, recompute the summary. Browse views for cutoffs, seats and marks-rank. | A7–A10 | A real MCC PDF-derived Excel file goes in and out, and rollback restores the previous state exactly. | M1, M4 | ⬜ |
@@ -65,6 +66,24 @@ All in `components/shared/`. Gallery of every piece: `/dev/ui` (dev only; produc
 - Later: CSV export only covers loaded rows; big lists (students) need a server export. Filter bar,
   compare tray, shortlist star and the locked-action popover are not built (not in M2's list).
 
+## M2½ notes: mock-mode UI (done 2026-12-12)
+
+- Seam: pages/actions → `lib/data/*` → `lib/mock/*` in mock mode; `live()` throws in real mode. Wiring
+  M3–M9 means rewriting `lib/data/*` bodies against Prisma; the screens, actions and access checks stay.
+  `MOCKDATA.md` is the checklist.
+- The screens now exist, so M4–M8 shrink to "wire the data functions + real uploads/emails/YouTube".
+  Screen polish found while building: admin editors live at `?edit=` on their list page.
+- Checks run (2026-12-12, after the last code change): `npm run lint`, `npm run typecheck`, `npm test`
+  (64), `build:mock` and the real-mode build (dummy env), both exit 0 with 65 routes. Playwright on
+  `start:mock`: 16 public/auth routes anonymous (+ a 404), all 21 `/app` routes incl. detail pages as
+  Free, Predictor and Companion, onboarding as a new student, 31 `/admin` routes as admin (staff and
+  settings correctly bounce to `/admin`), 5 super-admin-only screens. No page errors, no hydration
+  errors. Write flows: contact form → admin Messages, maintenance banner on/off, admin application →
+  student list, public college count wall → sign-up → onboarding → college predictor with the inputs,
+  import upload → match → publish → roll back (dev).
+- Dark mode spot-checked (landing, marks vs rank, announcement editor). Not checked: mobile widths,
+  keyboard-only use of the editors.
+
 ## M5 entry checks (before building the import screens)
 
 1. **Look at one real official result file** (MCC and one state). The A7 template assumes an admin has
@@ -72,8 +91,10 @@ All in `components/shared/`. Gallery of every piece: `/dev/ui` (dev only; produc
    official files are per-candidate allotment lists, add a pure grouping step in `lib/import` (group,
    then take the min and max rank). Also check whether PwD and quota appear as their own columns or are
    folded into the category or quota text (e.g. "OBC PwD").
-2. **Check that exceljs works inside Next** (route handler or Server Action under Turbopack). So far it
-   has only run under vitest.
+2. ~~**Check that exceljs works inside Next**~~ **Done 2026-12-12:** `uploadImportAction` and
+   `buildTemplateAction` (Server Actions) run exceljs fine under Turbopack in `next dev`, and both
+   `next build`s pass without `serverExternalPackages`. Tested end to end: template download → filled
+   file upload → preview (errors block Publish, unmatched code matched by hand) → publish → roll back.
 
 ## Out of MVP (plan §10)
 

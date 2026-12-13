@@ -67,7 +67,7 @@ export const ADMIN_NAV: NavGroup[] = [
   {
     label: "Site",
     items: [
-      { href: "/admin/site/landing", label: "Site content", icon: "file", spec: "A17" },
+      { href: "/admin/site", label: "Site content", icon: "file", spec: "A17" },
       { href: "/admin/settings", label: "Settings", icon: "settings", spec: "A18" },
     ],
   },

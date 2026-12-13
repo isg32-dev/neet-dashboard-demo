@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { Brand } from "@/components/shell/brand";
+import { MaintenanceBanner } from "@/components/shell/maintenance-banner";
 import { buttonVariants } from "@/components/ui/button";
 
 const LINKS = [
@@ -12,6 +14,9 @@ const LINKS = [
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <Suspense>
+        <MaintenanceBanner />
+      </Suspense>
       <header className="sticky top-0 z-20 border-b border-border bg-surface/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
           <Brand />
@@ -31,7 +36,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-4 py-7 text-sm text-muted-foreground sm:px-6">
           <span>NEET Companion. Not affiliated with NTA, MCC or any state authority.</span>
           <span className="flex flex-wrap gap-4">
-            {["privacy", "terms", "refund", "disclaimer", "contact"].map((p) => (
+            {["privacy", "terms", "refund", "disclaimer", "contact", "credits"].map((p) => (
               <Link key={p} href={`/${p}`} className="capitalize hover:text-fg">{p}</Link>
             ))}
           </span>

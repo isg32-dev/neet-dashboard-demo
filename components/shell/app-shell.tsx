@@ -13,6 +13,8 @@ export function AppShell({
   nav,
   sidebarFooter,
   topbarRight,
+  topbarLeft,
+  banner,
   children,
 }: {
   brandHref: string;
@@ -20,6 +22,9 @@ export function AppShell({
   nav: React.ReactNode;
   sidebarFooter?: React.ReactNode;
   topbarRight: React.ReactNode;
+  topbarLeft?: React.ReactNode;
+  /** Full-width strip above the top bar (mock-mode demo bar, maintenance notice). */
+  banner?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
@@ -30,6 +35,7 @@ export function AppShell({
         {sidebarFooter}
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
+        {banner}
         <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-border bg-surface/90 px-4 backdrop-blur sm:px-6">
           <details className="relative lg:hidden">
             <summary className="grid size-9 cursor-pointer list-none place-items-center rounded-xl border border-border-strong" aria-label="Menu">
@@ -40,6 +46,7 @@ export function AppShell({
           <div className="lg:hidden">
             <Brand href={brandHref} />
           </div>
+          {topbarLeft && <div className="flex flex-1 max-lg:hidden">{topbarLeft}</div>}
           <div className="ml-auto">{topbarRight}</div>
         </header>
         <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-6">{children}</main>

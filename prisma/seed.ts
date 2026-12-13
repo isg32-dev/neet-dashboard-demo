@@ -7,70 +7,21 @@
 import { PrismaNeon } from "@prisma/adapter-neon";
 
 import { PrismaClient } from "../generated/prisma/client";
-import { DEFAULT_GRANTS, FEATURES, type PlanSlug } from "../lib/access/features";
+import { DEFAULT_GRANTS, FEATURES } from "../lib/access/features";
 import { defaultYearWeights } from "../lib/predictor/defaults";
+import { BASE_CATEGORIES, COUNSELLINGS, PLANS, ROUNDS, STATES } from "../lib/reference";
 import { DISCLAIMER } from "../lib/site";
 
 const url = process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL;
 if (!url) throw new Error("DATABASE_URL is not set (see .env.example).");
 const db = new PrismaClient({ adapter: new PrismaNeon({ connectionString: url }) });
 
-const PLANS: { slug: PlanSlug; name: string; displayPrice: string | null; sortOrder: number }[] = [
-  { slug: "free", name: "Free", displayPrice: "₹0", sortOrder: 0 },
-  { slug: "predictor", name: "Predictor", displayPrice: null, sortOrder: 1 },
-  { slug: "companion", name: "Companion", displayPrice: null, sortOrder: 2 },
-];
-
-const STATES = [
-  ["UP", "Uttar Pradesh"],
-  ["MH", "Maharashtra"],
-  ["KA", "Karnataka"],
-  ["RJ", "Rajasthan"],
-  ["TN", "Tamil Nadu"],
-] as const;
-
-const BASE_CATEGORIES = [
-  ["GN", "General"],
-  ["EWS", "EWS"],
-  ["OBC-NCL", "OBC-NCL"],
-  ["SC", "SC"],
-  ["ST", "ST"],
-] as const;
-
-const COUNSELLINGS = [
-  {
-    code: "MCC_AIQ",
-    name: "MCC All India Quota",
-    kind: "aiq" as const,
-    state: null,
-    officialUrl: "https://mcc.nic.in/",
-    seatTypes: [
-      ["AIQ", "All India Quota 15%", false],
-      ["DEEMED", "Deemed University", false],
-      ["CU", "Central University (DU/BHU/AMU/Jamia)", false],
-      ["ESIC", "ESIC (IP quota)", false],
-      ["AIIMS", "AIIMS", false],
-      ["JIPMER", "JIPMER", false],
-      ["NRI", "NRI", false],
-    ],
-  },
-  ...STATES.map(([code, name]) => ({
-    code,
-    name: `${name} NEET UG counselling`,
-    kind: "state" as const,
-    state: code,
-    officialUrl: null,
-    seatTypes: [
-      ["GOVT", "Government (state quota)", true],
-      ["PVT", "Private", false],
-      ["NRI", "NRI", false],
-    ],
-  })),
-];
-
 async function main() {
   for (const p of PLANS) {
-    const plan = await db.plan.upsert({ where: { slug: p.slug }, create: p, update: {} });
+    // `description` is display copy only (no Plan column).
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { description: _description, ...planRow } = p;
+    const plan = await db.plan.upsert({ where: { slug: p.slug }, create: planRow, update: {} });
     for (const feature of Object.keys(FEATURES) as (keyof typeof FEATURES)[]) {
       const g = DEFAULT_GRANTS[p.slug][feature];
       await db.planFeature.upsert({
@@ -90,13 +41,7 @@ async function main() {
       create: { code: c.code, name: c.name, kind: c.kind, stateId, officialUrl: c.officialUrl, sortOrder: i },
       update: {},
     });
-    const rounds = [
-      ["R1", "Round 1", false],
-      ["R2", "Round 2", false],
-      ["R3", "Round 3", false],
-      ["STRAY", "Stray vacancy round", true],
-    ] as const;
-    for (const [j, [code, name, isStray]] of rounds.entries())
+    for (const [j, [code, name, isStray]] of ROUNDS.entries())
       await db.round.upsert({
         where: { counsellingId_code: { counsellingId: counselling.id, code } },
         create: { counsellingId: counselling.id, code, name, isStray, sortOrder: j },

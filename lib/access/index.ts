@@ -1,6 +1,9 @@
 import "server-only";
 
+import { activeSubscription } from "@/lib/data/student";
 import { db } from "@/lib/db";
+import { mockDb } from "@/lib/mock/store";
+import { isMock } from "@/lib/mode";
 import { DEFAULT_GRANTS, type Feature, type Grant, type PlanSlug } from "./features";
 
 /**
@@ -15,6 +18,18 @@ export type Access = {
 };
 
 export async function getAccess(userId: string | null): Promise<Access> {
+  if (isMock) {
+    // MOCK — see MOCKDATA.md: plan from the mock store, grants editable in Admin → Plans & access.
+    const sub = userId ? activeSubscription(userId) : null;
+    const slug: PlanSlug = sub?.plan ?? "free";
+    const m = mockDb();
+    const grant = (f: Feature) => m.grants[slug]?.[f] ?? DEFAULT_GRANTS[slug][f];
+    return {
+      plan: { slug, name: m.plans.find((p) => p.slug === slug)?.name ?? slug, endsAt: sub?.endsAt ?? null },
+      can: (f) => grant(f).enabled,
+      limit: (f) => (grant(f).enabled ? grant(f).limit : null),
+    };
+  }
   const now = new Date();
   const sub = userId
     ? await db.subscription.findFirst({
